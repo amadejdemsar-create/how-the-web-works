@@ -1,0 +1,636 @@
+/* ============================================
+   SECTIONS: Data Layer
+   Databases, SQL, Redis, Vector DBs
+   ============================================ */
+
+/* --- Shared: Speed Bar Chart --- */
+.speed-chart {
+  margin: var(--space-lg) 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.speed-bar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.speed-bar-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  min-width: 100px;
+  text-align: right;
+}
+
+.speed-bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.speed-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--bg-base);
+  transition: width 1.2s var(--ease);
+  width: 0;
+}
+
+.speed-bar-fill.animated {
+  width: var(--bar-width);
+}
+
+.speed-bar-value {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  min-width: 80px;
+}
+
+/* --- Shared: SQL Table Visualization --- */
+.sql-table-viz {
+  margin: var(--space-lg) 0;
+  overflow-x: auto;
+}
+
+.sql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sql-table th {
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  color: var(--purple);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.sql-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-normal);
+  font-family: var(--font-mono);
+}
+
+.sql-table tr:hover td {
+  background: var(--bg-elevated);
+}
+
+.sql-table-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--purple);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.sql-pk { color: var(--amber); font-weight: 700; }
+.sql-fk { color: var(--green); font-weight: 600; }
+.sql-null { color: var(--text-faint); font-style: italic; }
+
+/* --- Section 09: Why Databases --- */
+
+/* Files vs Database comparison */
+.db-comparison-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.db-compare-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.db-compare-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+}
+
+.db-compare-icon {
+  font-size: 1.3rem;
+}
+
+.db-compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.db-compare-list li {
+  font-size: 0.85rem;
+  color: var(--text-normal);
+  padding-left: 16px;
+  position: relative;
+}
+
+.db-compare-list li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.db-compare-bad li::before {
+  content: '\2212';
+  color: var(--red);
+}
+
+.db-compare-good li::before {
+  content: '+';
+  color: var(--green);
+}
+
+/* Database Types Grid */
+.db-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.db-type-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  transition: all var(--duration) var(--ease);
+  border-top: 3px solid var(--db-color, var(--border));
+}
+.db-type-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.db-type-icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.db-type-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-bright);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.db-type-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.db-type-example {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+/* --- Section 10: SQL & PostgreSQL --- */
+
+/* JOIN Diagram */
+.join-diagram {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  justify-content: center;
+  margin: var(--space-lg) 0;
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+}
+
+.join-table {
+  min-width: 180px;
+}
+
+.join-table-header {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  text-align: center;
+}
+
+.join-table-rows {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  overflow: hidden;
+}
+
+.join-table-row {
+  display: flex;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-normal);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--duration) var(--ease);
+  gap: var(--space-md);
+}
+.join-table-row:last-child { border-bottom: none; }
+.join-table-row:hover { background: var(--bg-elevated); }
+
+.join-table-row.join-highlight {
+  background: var(--purple-dim);
+}
+
+.join-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding-top: 40px;
+}
+
+.join-line {
+  width: 60px;
+  height: 2px;
+  background: var(--purple);
+  position: relative;
+}
+
+.join-line::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  border: 4px solid transparent;
+  border-left-color: var(--purple);
+}
+
+.join-label {
+  font-size: 0.7rem;
+  color: var(--purple);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Relations Diagram */
+.relations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.relation-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.relation-card-type {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.relation-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+  font-size: 1.2rem;
+}
+
+.relation-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* --- Section 11: Redis & Caching --- */
+
+/* Cache-aside flow */
+.cache-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.cache-flow-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  max-width: 500px;
+  font-size: 0.85rem;
+}
+
+.cache-flow-num {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cache-hit {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.cache-miss {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.cache-flow-branch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 500px;
+}
+
+.cache-branch-card {
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.cache-branch-hit {
+  background: var(--green-dim);
+  border-color: rgba(74, 222, 128, 0.15);
+  color: var(--green);
+}
+
+.cache-branch-miss {
+  background: var(--amber-dim);
+  border-color: rgba(251, 191, 36, 0.15);
+  color: var(--amber);
+}
+
+.cache-flow-arrow {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+/* Data Structures Grid */
+.redis-structures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.redis-struct-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: all var(--duration) var(--ease);
+}
+.redis-struct-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.redis-struct-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--red);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.redis-struct-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: var(--space-sm);
+}
+
+.redis-struct-example {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  background: var(--bg-elevated);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Section 12: Vector DBs & AI --- */
+
+/* Embedding Scatter Plot */
+.scatter-plot {
+  margin: var(--space-lg) 0;
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  min-height: 260px;
+}
+
+.scatter-point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: all 0.6s var(--ease);
+  cursor: default;
+}
+
+.scatter-point::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease);
+}
+.scatter-point:hover::after { opacity: 1; }
+
+.scatter-cluster {
+  position: absolute;
+  border: 1px dashed;
+  border-radius: 50%;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.scatter-axis-label {
+  position: absolute;
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+/* RAG Pipeline */
+.rag-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: var(--space-lg) 0;
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+}
+
+.rag-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 140px;
+  text-align: center;
+  transition: all var(--duration) var(--ease);
+}
+.rag-stage:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.rag-stage-icon {
+  font-size: 1.3rem;
+}
+
+.rag-stage-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-bright);
+}
+
+.rag-stage-desc {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.rag-arrow {
+  color: var(--text-faint);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  padding: 0 var(--space-xs);
+}
+
+/* SQL vs Vector comparison */
+.search-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.search-side {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.search-side-header {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-bright);
+}
+
+.search-side-content {
+  padding: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-normal);
+}
+
+/* --- Responsive: Data Sections --- */
+@media (max-width: 768px) {
+  .db-comparison-cards { grid-template-columns: 1fr; }
+  .db-types-grid { grid-template-columns: 1fr 1fr; }
+  .join-diagram { flex-direction: column; align-items: center; }
+  .join-connector { flex-direction: row; padding-top: 0; }
+  .join-line { width: 2px; height: 30px; }
+  .join-line::after { right: -3px; top: auto; bottom: -1px; border: 4px solid transparent; border-top-color: var(--purple); border-left-color: transparent; }
+  .relations-grid { grid-template-columns: 1fr; }
+  .cache-flow-branch { grid-template-columns: 1fr; }
+  .search-comparison { grid-template-columns: 1fr; }
+  .rag-pipeline { flex-direction: column; }
+  .rag-arrow { transform: rotate(90deg); }
+  .speed-bar-row { flex-direction: column; align-items: flex-start; }
+  .speed-bar-label { min-width: auto; text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .db-types-grid { grid-template-columns: 1fr; }
+}

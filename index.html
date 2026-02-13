@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the Modern Web Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sections-web.css">
+  <link rel="stylesheet" href="css/sections-data.css">
+  <link rel="stylesheet" href="css/sections-devops.css">
+</head>
+<body>
+  <!-- Background ambient effects -->
+  <div class="bg-effects">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+    <div class="bg-dots"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="nav-brand-dot"></span>
+        <span class="nav-brand-text">How the Web Works</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#big-picture" class="nav-link" data-section="big-picture">Overview</a>
+        <a href="#first-principles" class="nav-link" data-section="first-principles">Fundamentals</a>
+        <a href="#localhost" class="nav-link" data-section="localhost">Localhost</a>
+        <a href="#http" class="nav-link" data-section="http">HTTP</a>
+        <a href="#frontend-backend" class="nav-link" data-section="frontend-backend">FE vs BE</a>
+        <a href="#frameworks" class="nav-link" data-section="frameworks">Frameworks</a>
+        <a href="#apis" class="nav-link" data-section="apis">APIs</a>
+        <a href="#authentication" class="nav-link" data-section="authentication">Auth</a>
+        <a href="#databases" class="nav-link" data-section="databases">Databases</a>
+        <a href="#sql" class="nav-link" data-section="sql">SQL</a>
+        <a href="#redis" class="nav-link" data-section="redis">Redis</a>
+        <a href="#vector-db" class="nav-link" data-section="vector-db">Vector DB</a>
+        <a href="#docker" class="nav-link" data-section="docker">Docker</a>
+        <a href="#cicd" class="nav-link" data-section="cicd">CI/CD</a>
+        <a href="#deploy-flow" class="nav-link" data-section="deploy-flow">Deploy</a>
+        <a href="#vps" class="nav-link" data-section="vps">VPS</a>
+        <a href="#files" class="nav-link" data-section="files">Files</a>
+        <a href="#connections" class="nav-link" data-section="connections">Connections</a>
+        <a href="#syncing" class="nav-link" data-section="syncing">Syncing</a>
+        <a href="#dns-https" class="nav-link" data-section="dns-https">DNS</a>
+        <a href="#claude-code" class="nav-link" data-section="claude-code">Claude Code</a>
+        <a href="#mcp" class="nav-link" data-section="mcp">MCP</a>
+        <a href="#cli-vs-mcp" class="nav-link" data-section="cli-vs-mcp">CLI vs MCP</a>
+        <a href="#openclaw" class="nav-link" data-section="openclaw">OpenClaw</a>
+        <a href="#reference" class="nav-link" data-section="reference">Reference</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          First Principles Guide
+        </div>
+        <h1 class="hero-title">
+          How the Modern<br>
+          <span class="gradient-text">Web Works</span>
+        </h1>
+        <p class="hero-subtitle">
+          From HTTP requests to live deployments. A first principles guide to
+          web technology, written for complete beginners, useful for everyone.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">25</span>
+            <span class="stat-label">Topics</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Parts</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">40</span>
+            <span class="stat-label">Diagrams</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Prerequisites</span>
+          </div>
+        </div>
+        <div class="hero-scroll-hint">
+          <span>Scroll to explore</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <!-- Hero animated diagram -->
+      <div class="hero-diagram" id="heroDiagram"></div>
+    </section>
+
+    <!-- Section 1: Big Picture -->
+    <section class="section" id="big-picture">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2 class="section-title">The Big Picture</h2>
+          <p class="section-desc">A bird's eye view: how web requests become running applications, and how my setup fits together.</p>
+        </div>
+
+        <div class="architecture-map" id="architectureMap">
+          <div class="arch-node arch-node-internet" data-reveal>
+            <div class="arch-node-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <span class="arch-node-label">The Internet</span>
+          </div>
+
+          <div class="arch-connections">
+            <div class="arch-line arch-line-left" data-reveal></div>
+            <div class="arch-line arch-line-right" data-reveal></div>
+          </div>
+
+          <div class="arch-machines">
+            <div class="arch-machine arch-machine-mac" data-reveal>
+              <div class="arch-machine-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>
+                </svg>
+                <h3>My MacBook</h3>
+                <span class="arch-badge">Local</span>
+              </div>
+              <div class="arch-machine-items">
+                <div class="arch-item" data-tooltip="Agentic AI coding assistant running in Terminal">
+                  <span class="arch-item-dot" style="--dot-color: var(--purple)"></span>
+                  Claude Code
+                </div>
+                <div class="arch-item" data-tooltip="P2P file sync keeping Context/ in sync with VPS">
+                  <span class="arch-item-dot" style="--dot-color: var(--green)"></span>
+                  Syncthing
+                </div>
+                <div class="arch-item" data-tooltip="Encrypted remote terminal access to VPS">
+                  <span class="arch-item-dot" style="--dot-color: var(--amber)"></span>
+                  SSH Client
+                </div>
+                <div class="arch-item" data-tooltip="7 agents, 3 skills, 2 hooks, 17 MCP servers">
+                  <span class="arch-item-dot" style="--dot-color: var(--cyan)"></span>
+                  ~/.claude/ config
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-machine arch-machine-vps" data-reveal>
+              <div class="arch-machine-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/>
+                </svg>
+                <h3>My VPS</h3>
+                <span class="arch-badge arch-badge-green">72.62.157.123</span>
+              </div>
+              <div class="arch-machine-items">
+                <div class="arch-item" data-tooltip="Self-hosted PaaS: Docker + Traefik + web dashboard">
+                  <span class="arch-item-dot" style="--dot-color: var(--blue)"></span>
+                  Dokploy
+                </div>
+                <div class="arch-item" data-tooltip="Container orchestration for running apps">
+                  <span class="arch-item-dot" style="--dot-color: var(--cyan)"></span>
+                  Docker
+                </div>
+                <div class="arch-item" data-tooltip="Reverse proxy: routes domains to containers, handles HTTPS">
+                  <span class="arch-item-dot" style="--dot-color: var(--green)"></span>
+                  Traefik
+                </div>
+                <div class="arch-item" data-tooltip="Syncs Context/ folder from MacBook">
+                  <span class="arch-item-dot" style="--dot-color: var(--green)"></span>
+                  Syncthing
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-sync-line" data-reveal>
+            <span class="arch-sync-label">Syncthing (P2P encrypted sync)</span>
+          </div>
+        </div>
+
+        <div class="callout" data-reveal>
+          <div class="callout-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+            </svg>
+          </div>
+          <div class="callout-content">
+            <strong>Two machines, connected three ways:</strong> SSH for terminal access, Syncthing for file sync, and GitHub for code deployment via Dokploy.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: First Principles -->
+    <section class="section" id="first-principles">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2 class="section-title">First Principles</h2>
+          <p class="section-desc">How computers talk: processes, IP addresses, and ports.</p>
+        </div>
+
+        <!-- Processes -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Everything is processes</h3>
+          <p class="concept-text">At the most fundamental level, computers work by running <strong>processes</strong> (programs). Each process has three data channels:</p>
+
+          <div class="process-diagram" id="processDiagram">
+            <div class="process-box">
+              <div class="process-label">A Process</div>
+              <div class="process-channels">
+                <div class="channel channel-in">
+                  <span class="channel-arrow">&#x25B6;</span>
+                  <span class="channel-name">stdin</span>
+                  <span class="channel-desc">input</span>
+                </div>
+                <div class="process-core">
+                  <span>[program]</span>
+                </div>
+                <div class="channel-outputs">
+                  <div class="channel channel-out">
+                    <span class="channel-name">stdout</span>
+                    <span class="channel-desc">output</span>
+                    <span class="channel-arrow">&#x25B6;</span>
+                  </div>
+                  <div class="channel channel-err">
+                    <span class="channel-name">stderr</span>
+                    <span class="channel-desc">errors</span>
+                    <span class="channel-arrow">&#x25B6;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box" data-reveal>
+            <strong>Why this matters:</strong> When you type a command in Terminal, you write to stdin. The program sends results to stdout. Errors go to stderr. Claude Code's Bash tool does exactly this.
+          </div>
+        </div>
+
+        <!-- IP Addresses -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">IP Addresses: How machines find each other</h3>
+          <p class="concept-text">Every device on a network has an <strong>IP address</strong> (like a postal address for computers).</p>
+
+          <div class="ip-grid">
+            <div class="ip-card" data-reveal>
+              <code class="ip-address">127.0.0.1</code>
+              <span class="ip-name">localhost</span>
+              <p class="ip-desc">"This computer." Traffic never leaves your machine.</p>
+            </div>
+            <div class="ip-card" data-reveal>
+              <code class="ip-address">192.168.x.x</code>
+              <span class="ip-name">Home network</span>
+              <p class="ip-desc">Private. Only devices on your WiFi can see these.</p>
+            </div>
+            <div class="ip-card ip-card-highlight" data-reveal>
+              <code class="ip-address">72.62.157.123</code>
+              <span class="ip-name">My VPS</span>
+              <p class="ip-desc">Public. Reachable from anywhere on the internet.</p>
+            </div>
+            <div class="ip-card" data-reveal>
+              <code class="ip-address">100.x.x.x</code>
+              <span class="ip-name">Tailscale</span>
+              <p class="ip-desc">Private mesh VPN network. Devices talk directly.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ports -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Ports: How processes share one machine</h3>
+          <p class="concept-text">One machine can run many services. <strong>Ports</strong> are numbered doors (0 to 65,535) that distinguish them.</p>
+
+          <div class="port-demo" id="portDemo">
+            <div class="port-machine">
+              <div class="port-machine-label">Your Computer (127.0.0.1)</div>
+              <div class="port-list">
+                <div class="port-item" data-port="3000" data-service="Dev Server">
+                  <span class="port-number">:3000</span>
+                  <span class="port-service">Dev server</span>
+                  <div class="port-indicator port-active"></div>
+                </div>
+                <div class="port-item" data-port="5432" data-service="PostgreSQL">
+                  <span class="port-number">:5432</span>
+                  <span class="port-service">PostgreSQL</span>
+                  <div class="port-indicator port-active"></div>
+                </div>
+                <div class="port-item" data-port="8384" data-service="Syncthing UI">
+                  <span class="port-number">:8384</span>
+                  <span class="port-service">Syncthing UI</span>
+                  <div class="port-indicator port-active"></div>
+                </div>
+                <div class="port-item" data-port="22" data-service="SSH">
+                  <span class="port-number">:22</span>
+                  <span class="port-service">SSH</span>
+                  <div class="port-indicator"></div>
+                </div>
+                <div class="port-item" data-port="80" data-service="HTTP">
+                  <span class="port-number">:80</span>
+                  <span class="port-service">HTTP</span>
+                  <div class="port-indicator"></div>
+                </div>
+                <div class="port-item" data-port="443" data-service="HTTPS">
+                  <span class="port-number">:443</span>
+                  <span class="port-service">HTTPS</span>
+                  <div class="port-indicator"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box" data-reveal>
+            A full address is <code>IP:PORT</code>. When you visit <code>localhost:3000</code>, you are saying: "Connect to this computer, door number 3000."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Localhost -->
+    <section class="section" id="localhost">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2 class="section-title">Localhost</h2>
+          <p class="section-desc">Your computer as a server.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">What happens when you type localhost:3000</h3>
+
+          <div class="flow-steps" id="localhostFlow">
+            <div class="flow-step" data-step="1">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-content">
+                <strong>Browser sees "localhost"</strong>
+                <p>The browser reads the URL you typed.</p>
+              </div>
+            </div>
+            <div class="flow-step" data-step="2">
+              <div class="flow-step-num">2</div>
+              <div class="flow-step-content">
+                <strong>OS resolves to 127.0.0.1</strong>
+                <p>The loopback address. Traffic never leaves your computer.</p>
+              </div>
+            </div>
+            <div class="flow-step" data-step="3">
+              <div class="flow-step-num">3</div>
+              <div class="flow-step-content">
+                <strong>OS checks port 3000</strong>
+                <p>Is anything listening on this port?</p>
+              </div>
+            </div>
+            <div class="flow-step flow-step-branch" data-step="4">
+              <div class="flow-branch-yes">
+                <div class="flow-step-num flow-step-yes">&#10003;</div>
+                <div class="flow-step-content">
+                  <strong>YES: Connects to process</strong>
+                  <p>Your dev server receives the request.</p>
+                </div>
+              </div>
+              <div class="flow-branch-no">
+                <div class="flow-step-num flow-step-no">&#10007;</div>
+                <div class="flow-step-content">
+                  <strong>NO: Connection refused</strong>
+                  <p>Nothing is listening. Error.</p>
+                </div>
+              </div>
+            </div>
+            <div class="flow-step" data-step="5">
+              <div class="flow-step-num">5</div>
+              <div class="flow-step-content">
+                <strong>Server sends back HTML/data</strong>
+                <p>Your dev server responds with the page content.</p>
+              </div>
+            </div>
+            <div class="flow-step" data-step="6">
+              <div class="flow-step-num">6</div>
+              <div class="flow-step-content">
+                <strong>Browser renders the page</strong>
+                <p>You see your app running locally.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box insight-box-highlight" data-reveal>
+          <strong>Key insight:</strong> When you run <code>npm run dev</code> and it says "listening on port 3000", your computer became a server. The only difference between your laptop and a "real" server is that your laptop is not reachable from the internet (it is behind your router's NAT).
+        </div>
+
+        <div class="feature-cards" data-reveal>
+          <div class="feature-card">
+            <div class="feature-icon" style="--icon-color: var(--green)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h4>Speed</h4>
+            <p>No network latency. Data goes through memory, not cables.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="--icon-color: var(--blue)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h4>Safety</h4>
+            <p>Only you can access it. Nobody on the internet can reach 127.0.0.1 on your machine.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="--icon-color: var(--purple)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h4>Development</h4>
+            <p>Test everything locally before deploying to a real server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: HTTP -->
+    <section class="section" id="http">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2 class="section-title">HTTP: The Language of the Web</h2>
+          <p class="section-desc">How browsers and servers talk to each other.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Request and Response</h3>
+          <p class="concept-text">HTTP is a conversation. The browser sends a request, the server sends back a response. Every page you visit, every button you click, every form you submit triggers this exchange. The browser asks for something (a page, an image, data), and the server replies with it (or an error).</p>
+          <div class="http-flow" id="httpFlow">
+            <div class="http-party">
+              <div class="http-party-icon">🖥️</div>
+              <span class="http-party-label">Browser</span>
+            </div>
+            <div class="http-messages">
+              <div class="http-msg http-msg-request"><span class="http-msg-arrow">→</span> GET /about HTTP/1.1</div>
+              <div class="http-msg http-msg-response"><span class="http-msg-arrow">←</span> 200 OK (HTML page)</div>
+              <div class="http-msg http-msg-request"><span class="http-msg-arrow">→</span> POST /login (username, password)</div>
+              <div class="http-msg http-msg-response"><span class="http-msg-arrow">←</span> 302 Redirect → /dashboard</div>
+            </div>
+            <div class="http-party">
+              <div class="http-party-icon">🗄️</div>
+              <span class="http-party-label">Server</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">HTTP Methods</h3>
+          <p class="concept-text">Each request has a method that tells the server what action to perform. These are the verbs of the HTTP language.</p>
+          <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span class="method-badge method-get">GET</span>
+              <span>Retrieve data. Reading a page, fetching a list of items. Safe, does not change anything.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span class="method-badge method-post">POST</span>
+              <span>Send data to create something. Submitting a form, uploading a file, creating a new record.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span class="method-badge method-put">PUT</span>
+              <span>Send data to update something. Editing a profile, changing settings, replacing a resource.</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <span class="method-badge method-delete">DELETE</span>
+              <span>Remove something. Deleting a post, removing an item from a cart, canceling an account.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Status Codes</h3>
+          <p class="concept-text">Every response includes a status code: a three digit number that tells the browser whether the request succeeded, failed, or needs to be redirected. The first digit indicates the category.</p>
+          <div class="status-code-grid">
+            <div class="status-group" style="--group-color: var(--green)">
+              <span class="status-group-code">2xx</span>
+              <span class="status-group-name">Success</span>
+              <div class="status-examples">
+                <div class="status-example"><code>200</code> OK</div>
+                <div class="status-example"><code>201</code> Created</div>
+                <div class="status-example"><code>204</code> No Content</div>
+              </div>
+            </div>
+            <div class="status-group" style="--group-color: var(--amber)">
+              <span class="status-group-code">3xx</span>
+              <span class="status-group-name">Redirection</span>
+              <div class="status-examples">
+                <div class="status-example"><code>301</code> Moved Permanently</div>
+                <div class="status-example"><code>302</code> Found (Temporary)</div>
+                <div class="status-example"><code>304</code> Not Modified</div>
+              </div>
+            </div>
+            <div class="status-group" style="--group-color: var(--red)">
+              <span class="status-group-code">4xx</span>
+              <span class="status-group-name">Client Error</span>
+              <div class="status-examples">
+                <div class="status-example"><code>400</code> Bad Request</div>
+                <div class="status-example"><code>401</code> Unauthorized</div>
+                <div class="status-example"><code>404</code> Not Found</div>
+              </div>
+            </div>
+            <div class="status-group" style="--group-color: var(--purple)">
+              <span class="status-group-code">5xx</span>
+              <span class="status-group-name">Server Error</span>
+              <div class="status-examples">
+                <div class="status-example"><code>500</code> Internal Server Error</div>
+                <div class="status-example"><code>502</code> Bad Gateway</div>
+                <div class="status-example"><code>503</code> Service Unavailable</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Anatomy of a Request</h3>
+          <p class="concept-text">Every HTTP request contains several parts. The method, the path, the host, and optional headers that carry metadata about the request.</p>
+          <div class="request-anatomy">
+            <div class="request-line">
+              <span class="request-line-label">Method</span>
+              <span class="request-line-value"><span class="request-line-highlight">GET</span></span>
+            </div>
+            <div class="request-line">
+              <span class="request-line-label">Path</span>
+              <span class="request-line-value">/api/users/42</span>
+            </div>
+            <div class="request-line">
+              <span class="request-line-label">Host</span>
+              <span class="request-line-value">example.com</span>
+            </div>
+            <div class="request-line">
+              <span class="request-line-label">Headers</span>
+              <span class="request-line-value">Accept: application/json</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> HTTP is stateless. Every request is independent; the server does not remember previous requests. This is why we need cookies and tokens (covered in Authentication).
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Frontend vs Backend -->
+    <section class="section" id="frontend-backend">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">05</span>
+          <h2 class="section-title">Frontend vs Backend</h2>
+          <p class="section-desc">What runs in the browser, what runs on the server.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The Boundary</h3>
+          <p class="concept-text">Every web application is split into two parts. The frontend runs in the browser on the user's device. The backend runs on a server somewhere on the internet. They communicate via HTTP, but they do very different jobs.</p>
+          <div class="boundary-diagram">
+            <div class="boundary-side boundary-frontend">
+              <div class="boundary-label boundary-label-frontend">📱 Browser (Frontend)</div>
+              <div class="boundary-items">
+                <div class="boundary-item"><span class="boundary-item-icon">🎨</span> HTML, CSS, JavaScript</div>
+                <div class="boundary-item"><span class="boundary-item-icon">👆</span> Click handlers, animations</div>
+                <div class="boundary-item"><span class="boundary-item-icon">📦</span> React, Vue, Svelte</div>
+                <div class="boundary-item"><span class="boundary-item-icon">👁️</span> What the user sees</div>
+              </div>
+            </div>
+            <div class="boundary-side boundary-backend">
+              <div class="boundary-label boundary-label-backend">🗄️ Server (Backend)</div>
+              <div class="boundary-items">
+                <div class="boundary-item"><span class="boundary-item-icon">🔐</span> Authentication, secrets</div>
+                <div class="boundary-item"><span class="boundary-item-icon">🗃️</span> Database queries</div>
+                <div class="boundary-item"><span class="boundary-item-icon">⚙️</span> Business logic</div>
+                <div class="boundary-item"><span class="boundary-item-icon">📡</span> API endpoints</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Page Lifecycle</h3>
+          <p class="concept-text">When you visit a web page, a sequence of steps happens across the boundary. The browser sends requests, the server processes them, the browser receives responses and renders them.</p>
+          <div class="lifecycle-flow" id="lifecycleFlow">
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-browser">1</div>
+              <div class="lifecycle-step-content">
+                <strong>Browser sends HTTP request</strong>
+                <p>User clicks a link or types a URL.</p>
+              </div>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-server">2</div>
+              <div class="lifecycle-step-content">
+                <strong>Server processes request</strong>
+                <p>Server looks at the path and decides what to do.</p>
+              </div>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-server">3</div>
+              <div class="lifecycle-step-content">
+                <strong>Server queries database</strong>
+                <p>If needed, server fetches data from database.</p>
+              </div>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-server">4</div>
+              <div class="lifecycle-step-content">
+                <strong>Server builds response</strong>
+                <p>Server generates HTML or JSON and sends it back.</p>
+              </div>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-browser">5</div>
+              <div class="lifecycle-step-content">
+                <strong>Browser receives HTML</strong>
+                <p>Browser parses HTML and starts rendering the page.</p>
+              </div>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-step-num lifecycle-step-browser">6</div>
+              <div class="lifecycle-step-content">
+                <strong>Browser runs JavaScript</strong>
+                <p>JavaScript makes the page interactive, can fetch more data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>The golden rule:</strong> never trust the frontend. Anything running in the browser can be modified by the user. All security checks must happen on the server.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Web Frameworks -->
+    <section class="section" id="frameworks">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">06</span>
+          <h2 class="section-title">Web Frameworks</h2>
+          <p class="section-desc">How routing, middleware, and rendering actually work.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Routing</h3>
+          <p class="concept-text">Routing is the mechanism that maps a URL to a function. When a request arrives at <code>/users/42</code>, the framework looks at its routing table and calls the function registered for that path. Different paths can have different handlers.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">javascript</span>
+            </div>
+            <pre><code>app.get('/users', (req, res) => {
+  // Return a list of all users
+});
+
+app.get('/users/:id', (req, res) => {
+  // Return one user by ID
+  const userId = req.params.id;
+});
+
+app.post('/users', (req, res) => {
+  // Create a new user
+  const userData = req.body;
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Middleware Pipeline</h3>
+          <p class="concept-text">Before a request reaches your route handler, it passes through a pipeline of middleware functions. Each one can inspect or modify the request, then pass it to the next stage. Middleware handles logging, authentication, CORS headers, and more.</p>
+          <div class="horizontal-pipeline" id="middlewarePipeline">
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--purple-dim); color: var(--purple)">📥</div>
+              <span class="pipeline-stage-label">Request</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--amber-dim); color: var(--amber)">📋</div>
+              <span class="pipeline-stage-label">Logger</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--blue-dim); color: var(--blue)">🔐</div>
+              <span class="pipeline-stage-label">Auth</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--green-dim); color: var(--green)">🌍</div>
+              <span class="pipeline-stage-label">CORS</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--purple-dim); color: var(--purple)">⚙️</div>
+              <span class="pipeline-stage-label">Handler</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-stage">
+              <div class="pipeline-stage-icon" style="background: var(--amber-dim); color: var(--amber)">📤</div>
+              <span class="pipeline-stage-label">Response</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Rendering Modes</h3>
+          <p class="concept-text">Not all web pages are built the same way. Some are rendered on the server, some in the browser, some at build time. Each mode has tradeoffs for speed, SEO, and interactivity.</p>
+          <div class="rendering-modes">
+            <div class="render-card">
+              <span class="render-card-abbr" style="color: var(--purple)">SSR</span>
+              <span class="render-card-name">Server-Side Rendering</span>
+              <div class="render-timeline">
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Server</span>
+                  <div class="render-tl-bar" style="background: var(--purple); --width: 60%" data-width="60%"></div>
+                </div>
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Browser</span>
+                  <div class="render-tl-bar" style="background: var(--purple); opacity: 0.5; --width: 30%" data-width="30%"></div>
+                </div>
+              </div>
+              <p class="render-card-desc">Server builds the full HTML page. Browser gets a ready page. Good for SEO.</p>
+            </div>
+            <div class="render-card">
+              <span class="render-card-abbr" style="color: var(--blue)">CSR</span>
+              <span class="render-card-name">Client-Side Rendering</span>
+              <div class="render-timeline">
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Server</span>
+                  <div class="render-tl-bar" style="background: var(--blue); --width: 10%" data-width="10%"></div>
+                </div>
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Browser</span>
+                  <div class="render-tl-bar" style="background: var(--blue); --width: 80%" data-width="80%"></div>
+                </div>
+              </div>
+              <p class="render-card-desc">Server sends minimal HTML. JavaScript builds the page in the browser. Slower initial load.</p>
+            </div>
+            <div class="render-card">
+              <span class="render-card-abbr" style="color: var(--green)">SSG</span>
+              <span class="render-card-name">Static Site Generation</span>
+              <div class="render-timeline">
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Build</span>
+                  <div class="render-tl-bar" style="background: var(--green); --width: 70%" data-width="70%"></div>
+                </div>
+                <div class="render-tl-row">
+                  <span class="render-tl-label">Server</span>
+                  <div class="render-tl-bar" style="background: var(--green); --width: 10%" data-width="10%"></div>
+                </div>
+              </div>
+              <p class="render-card-desc">Pages pre-built at deploy time. Server just serves static files. Fastest, but content is fixed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Popular Frameworks</h3>
+          <p class="concept-text">Every language has frameworks that handle routing, middleware, and rendering. You do not need to build these mechanisms from scratch.</p>
+          <div class="framework-table">
+            <div class="framework-row">
+              <span class="framework-name">Next.js</span>
+              <span class="framework-lang">JavaScript</span>
+              <span class="framework-mode">SSR, SSG, CSR</span>
+            </div>
+            <div class="framework-row">
+              <span class="framework-name">Django</span>
+              <span class="framework-lang">Python</span>
+              <span class="framework-mode">SSR</span>
+            </div>
+            <div class="framework-row">
+              <span class="framework-name">Rails</span>
+              <span class="framework-lang">Ruby</span>
+              <span class="framework-mode">SSR</span>
+            </div>
+            <div class="framework-row">
+              <span class="framework-name">Laravel</span>
+              <span class="framework-lang">PHP</span>
+              <span class="framework-mode">SSR</span>
+            </div>
+            <div class="framework-row">
+              <span class="framework-name">SvelteKit</span>
+              <span class="framework-lang">JavaScript</span>
+              <span class="framework-mode">SSR, SSG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: APIs -->
+    <section class="section" id="apis">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">07</span>
+          <h2 class="section-title">APIs: REST & GraphQL</h2>
+          <p class="section-desc">How applications talk to each other.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">What is an API</h3>
+          <p class="concept-text">An API (Application Programming Interface) is a set of endpoints that let one application request data from another. Instead of returning HTML for humans to read, an API returns structured data (usually JSON) for programs to process. Your frontend calls your backend API. Your backend might call third party APIs (Stripe for payments, Twilio for SMS).</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">json</span>
+            </div>
+            <pre><code>{
+  "id": 42,
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "created_at": "2025-01-15T10:30:00Z"
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">REST Conventions</h3>
+          <p class="concept-text">REST (Representational State Transfer) is a pattern for designing APIs. Each resource (users, posts, comments) gets its own URL path. HTTP methods (GET, POST, PUT, DELETE) map to CRUD operations (Create, Read, Update, Delete). REST APIs are predictable and easy to understand.</p>
+          <div class="rest-map">
+            <div class="rest-resource">
+              <span class="rest-resource-name">/users</span>
+              <div class="rest-endpoints">
+                <div class="rest-endpoint"><span class="method-badge method-get">GET</span> <span class="rest-endpoint-path">/users</span> <span class="rest-endpoint-desc">List all users</span></div>
+                <div class="rest-endpoint"><span class="method-badge method-post">POST</span> <span class="rest-endpoint-path">/users</span> <span class="rest-endpoint-desc">Create a user</span></div>
+                <div class="rest-endpoint"><span class="method-badge method-get">GET</span> <span class="rest-endpoint-path">/users/:id</span> <span class="rest-endpoint-desc">Get one user</span></div>
+                <div class="rest-endpoint"><span class="method-badge method-put">PUT</span> <span class="rest-endpoint-path">/users/:id</span> <span class="rest-endpoint-desc">Update a user</span></div>
+                <div class="rest-endpoint"><span class="method-badge method-delete">DELETE</span> <span class="rest-endpoint-path">/users/:id</span> <span class="rest-endpoint-desc">Delete a user</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">REST vs GraphQL</h3>
+          <p class="concept-text">REST requires one endpoint per resource. If you need data from multiple resources, you make multiple requests. GraphQL lets you request exactly the data you need in a single query. This reduces network overhead but adds complexity to the server.</p>
+          <div class="api-comparison">
+            <div class="api-side">
+              <div class="api-side-header">REST (3 requests)</div>
+              <div class="api-side-content">
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                    <span class="code-lang">http</span>
+                  </div>
+                  <pre><code>GET /users/42
+GET /users/42/posts
+GET /posts/10/comments</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="api-side">
+              <div class="api-side-header">GraphQL (1 request)</div>
+              <div class="api-side-content">
+                <div class="code-block">
+                  <div class="code-header">
+                    <span class="code-dot red"></span>
+                    <span class="code-dot yellow"></span>
+                    <span class="code-dot green"></span>
+                    <span class="code-lang">graphql</span>
+                  </div>
+                  <pre><code>query {
+  user(id: 42) {
+    name
+    posts {
+      title
+      comments {
+        text
+      }
+    }
+  }
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> REST is simpler to build. GraphQL is more flexible for clients. Most apps start with REST and only add GraphQL when they have many different clients (web, mobile, third party) that need different data shapes.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Authentication -->
+    <section class="section" id="authentication">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">08</span>
+          <h2 class="section-title">Authentication</h2>
+          <p class="section-desc">How the web knows who you are.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The Problem</h3>
+          <p class="concept-text">HTTP is stateless. Every request is independent. When you log in, the server verifies your credentials, but then forgets you immediately. The next request you send could be from anyone. Authentication solves this by giving you a token or session ID that proves who you are on every subsequent request.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">JWT Tokens</h3>
+          <p class="concept-text">A JWT (JSON Web Token) is a string that contains your identity and is cryptographically signed. After you log in, the server creates a JWT and sends it to you. You include it in the headers of every request. The server can verify the signature to confirm the token is legitimate and has not been tampered with.</p>
+          <div class="jwt-bar">
+            <div class="jwt-segment jwt-header">Header</div>
+            <div class="jwt-segment jwt-payload">Payload</div>
+            <div class="jwt-segment jwt-signature">Signature</div>
+          </div>
+          <div class="jwt-detail">
+            <div class="jwt-detail-card">
+              <h4 style="color: var(--purple)">Header</h4>
+              <p>Algorithm used to sign: HS256, RS256</p>
+            </div>
+            <div class="jwt-detail-card">
+              <h4 style="color: var(--blue)">Payload</h4>
+              <p>Your data: user ID, email, roles, expiry time</p>
+            </div>
+            <div class="jwt-detail-card">
+              <h4 style="color: var(--green)">Signature</h4>
+              <p>Proves nobody tampered with the token</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">OAuth 2.0 Flow</h3>
+          <p class="concept-text">OAuth lets users log in with a third party provider (Google, GitHub, Facebook) instead of creating a new password. Your app never sees their password. The provider verifies their identity and gives your app a token to access their info.</p>
+          <div class="oauth-flow" id="oauthFlow">
+            <div class="oauth-step">
+              <div class="oauth-step-num">1</div>
+              <span class="oauth-step-parties">User → App</span>
+              <span class="oauth-step-desc">User clicks "Sign in with Google"</span>
+            </div>
+            <div class="oauth-step">
+              <div class="oauth-step-num">2</div>
+              <span class="oauth-step-parties">App → Google</span>
+              <span class="oauth-step-desc">App redirects user to Google's login page</span>
+            </div>
+            <div class="oauth-step">
+              <div class="oauth-step-num">3</div>
+              <span class="oauth-step-parties">User → Google</span>
+              <span class="oauth-step-desc">User enters credentials at Google</span>
+            </div>
+            <div class="oauth-step">
+              <div class="oauth-step-num">4</div>
+              <span class="oauth-step-parties">Google → App</span>
+              <span class="oauth-step-desc">Google redirects back with authorization code</span>
+            </div>
+            <div class="oauth-step">
+              <div class="oauth-step-num">5</div>
+              <span class="oauth-step-parties">App → Google</span>
+              <span class="oauth-step-desc">App exchanges code for user info and access token</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Comparing Approaches</h3>
+          <p class="concept-text">Different authentication methods have different tradeoffs. Sessions are simple but require server state. JWTs are stateless but cannot be revoked easily. OAuth delegates trust to a third party.</p>
+          <div class="auth-comparison">
+            <div class="auth-card">
+              <span class="auth-card-name">Sessions</span>
+              <p class="auth-card-desc">Server stores session ID in memory or database. Browser sends session cookie with each request.</p>
+              <div class="auth-card-pros">
+                <span class="auth-pro">Easy to revoke sessions</span>
+                <span class="auth-pro">Simple to implement</span>
+                <span class="auth-con">Requires server storage</span>
+                <span class="auth-con">Hard to scale horizontally</span>
+              </div>
+            </div>
+            <div class="auth-card">
+              <span class="auth-card-name">JWT</span>
+              <p class="auth-card-desc">Token contains all user info, signed by server. No server storage needed.</p>
+              <div class="auth-card-pros">
+                <span class="auth-pro">Stateless, easy to scale</span>
+                <span class="auth-pro">Works across services</span>
+                <span class="auth-con">Cannot revoke before expiry</span>
+                <span class="auth-con">Larger payload size</span>
+              </div>
+            </div>
+            <div class="auth-card">
+              <span class="auth-card-name">OAuth</span>
+              <p class="auth-card-desc">Third party provider verifies user. Your app gets a token to access their data.</p>
+              <div class="auth-card-pros">
+                <span class="auth-pro">No password management</span>
+                <span class="auth-pro">Users trust known providers</span>
+                <span class="auth-con">Depends on third party uptime</span>
+                <span class="auth-con">More complex flow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 09: Why Databases Exist -->
+    <section class="section" id="databases">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">09</span>
+          <h2 class="section-title">Why Databases Exist</h2>
+          <p class="section-desc">From files to structured storage.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The file problem</h3>
+          <p class="concept-text">When you start building an application, the simplest way to store data is in plain files. Save a JSON file, read it back, done. But this approach breaks down fast when your app needs to handle real user traffic, multiple concurrent operations, or complex queries.</p>
+          <div class="db-comparison-cards">
+            <div class="db-compare-card">
+              <div class="db-compare-card-header"><span class="db-compare-icon">📁</span> Plain Files</div>
+              <ul class="db-compare-list db-compare-bad">
+                <li>No concurrent access (two writes corrupt data)</li>
+                <li>No search: must read entire file to find one record</li>
+                <li>No relationships between data</li>
+                <li>No access control</li>
+              </ul>
+            </div>
+            <div class="db-compare-card">
+              <div class="db-compare-card-header"><span class="db-compare-icon">🗄️</span> Database</div>
+              <ul class="db-compare-list db-compare-good">
+                <li>Handles thousands of concurrent reads and writes</li>
+                <li>Indexes let you find any record in milliseconds</li>
+                <li>Foreign keys link related data together</li>
+                <li>User permissions and role based access</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">ACID properties</h3>
+          <p class="concept-text">What makes databases reliable is a set of guarantees called ACID. These properties ensure your data stays safe even when things go wrong.</p>
+          <div class="feature-cards">
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--purple)">⚛️</div>
+              <h4>Atomicity</h4>
+              <p>Transactions either complete fully or not at all. No partial updates if something fails.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--green)">✓</div>
+              <h4>Consistency</h4>
+              <p>Every transaction leaves the database in a valid state. Rules are never broken.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--blue)">🔒</div>
+              <h4>Isolation</h4>
+              <p>Concurrent transactions don't interfere with each other. Each one sees a consistent snapshot.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--amber)">💾</div>
+              <h4>Durability</h4>
+              <p>Committed data survives crashes, power failures, and hardware problems.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Types of databases</h3>
+          <p class="concept-text">Different problems need different tools. Databases have evolved into specialized types, each optimized for specific use cases.</p>
+          <div class="db-types-grid">
+            <div class="db-type-card" style="--db-color: var(--blue)">
+              <span class="db-type-icon">📊</span>
+              <span class="db-type-name">Relational</span>
+              <span class="db-type-desc">Tables with rows and columns. SQL queries.</span>
+              <span class="db-type-example">PostgreSQL, MySQL</span>
+            </div>
+            <div class="db-type-card" style="--db-color: var(--green)">
+              <span class="db-type-icon">📄</span>
+              <span class="db-type-name">Document</span>
+              <span class="db-type-desc">JSON documents. Flexible schemas.</span>
+              <span class="db-type-example">MongoDB</span>
+            </div>
+            <div class="db-type-card" style="--db-color: var(--red)">
+              <span class="db-type-icon">🔑</span>
+              <span class="db-type-name">Key-Value</span>
+              <span class="db-type-desc">Simple lookup. Ultra fast reads.</span>
+              <span class="db-type-example">Redis</span>
+            </div>
+            <div class="db-type-card" style="--db-color: var(--purple)">
+              <span class="db-type-icon">🕸️</span>
+              <span class="db-type-name">Graph</span>
+              <span class="db-type-desc">Nodes and relationships. Network data.</span>
+              <span class="db-type-example">Neo4j</span>
+            </div>
+            <div class="db-type-card" style="--db-color: var(--cyan)">
+              <span class="db-type-icon">🎯</span>
+              <span class="db-type-name">Vector</span>
+              <span class="db-type-desc">Similarity search. AI embeddings.</span>
+              <span class="db-type-example">Pinecone</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> Most applications start with a relational database. It handles 90% of use cases. Add specialized databases only when you have a specific need they solve better.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: SQL & PostgreSQL -->
+    <section class="section" id="sql">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">10</span>
+          <h2 class="section-title">SQL & PostgreSQL</h2>
+          <p class="section-desc">The language of relational databases.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Tables and schemas</h3>
+          <p class="concept-text">Relational databases organize data into tables. Each table has columns that define the structure and rows that hold the actual data. Think of it like a spreadsheet, but with strict rules and powerful querying capabilities.</p>
+          <div class="sql-table-viz">
+            <span class="sql-table-name">users</span>
+            <table class="sql-table">
+              <thead><tr><th>id</th><th>name</th><th>email</th><th>created_at</th></tr></thead>
+              <tbody>
+                <tr><td class="sql-pk">1</td><td>Alice</td><td>alice@mail.com</td><td>2025-01-15</td></tr>
+                <tr><td class="sql-pk">2</td><td>Bob</td><td>bob@mail.com</td><td>2025-02-03</td></tr>
+                <tr><td class="sql-pk">3</td><td>Carol</td><td>carol@mail.com</td><td>2025-03-20</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">CRUD operations</h3>
+          <p class="concept-text">Every application needs to Create, Read, Update, and Delete data. SQL provides simple commands for all four operations.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">sql</span>
+            </div>
+            <pre><code>-- Read: Find all users
+SELECT * FROM users;
+
+-- Read: Find one user by email
+SELECT * FROM users WHERE email = 'alice@mail.com';
+
+-- Create: Add a new user
+INSERT INTO users (name, email, created_at)
+VALUES ('David', 'david@mail.com', '2025-04-10');
+
+-- Update: Change a user's email
+UPDATE users SET email = 'alice@example.com' WHERE id = 1;
+
+-- Delete: Remove a user
+DELETE FROM users WHERE id = 3;</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">JOINs</h3>
+          <p class="concept-text">The real power of relational databases is linking tables together. JOINs let you combine data from multiple tables based on related columns, like connecting users to their orders.</p>
+          <div class="join-diagram">
+            <div class="join-table">
+              <div class="join-table-header">users</div>
+              <div class="join-table-rows">
+                <div class="join-table-row join-highlight"><span class="sql-pk">1</span> <span>Alice</span></div>
+                <div class="join-table-row join-highlight"><span class="sql-pk">2</span> <span>Bob</span></div>
+                <div class="join-table-row"><span class="sql-pk">3</span> <span>Carol</span></div>
+              </div>
+            </div>
+            <div class="join-connector">
+              <div class="join-line"></div>
+              <span class="join-label">user_id = id</span>
+              <div class="join-line"></div>
+            </div>
+            <div class="join-table">
+              <div class="join-table-header">orders</div>
+              <div class="join-table-rows">
+                <div class="join-table-row join-highlight"><span class="sql-fk">1</span> <span>Laptop</span></div>
+                <div class="join-table-row join-highlight"><span class="sql-fk">2</span> <span>Phone</span></div>
+                <div class="join-table-row join-highlight"><span class="sql-fk">1</span> <span>Mouse</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">sql</span>
+            </div>
+            <pre><code>SELECT users.name, orders.product
+FROM users
+JOIN orders ON users.id = orders.user_id;</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Relations</h3>
+          <p class="concept-text">Tables can relate to each other in three fundamental ways. Understanding these patterns is key to designing a good database schema.</p>
+          <div class="relations-grid">
+            <div class="relation-card">
+              <span class="relation-card-type">1:1</span>
+              <div class="relation-visual">👤 ↔ 🪪</div>
+              <p class="relation-card-desc">One user has one profile. One profile belongs to one user.</p>
+            </div>
+            <div class="relation-card">
+              <span class="relation-card-type">1:many</span>
+              <div class="relation-visual">👤 → 📝📝📝</div>
+              <p class="relation-card-desc">One user has many posts. Each post belongs to one user.</p>
+            </div>
+            <div class="relation-card">
+              <span class="relation-card-type">many:many</span>
+              <div class="relation-visual">👤👤 ↔ 🏷️🏷️</div>
+              <p class="relation-card-desc">Users have many tags. Tags belong to many users. Needs a junction table.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> SQL looks intimidating at first, but 90% of real world queries use the same basic patterns: SELECT, WHERE, JOIN, ORDER BY. Master these and you can build almost anything.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Redis & Caching -->
+    <section class="section" id="redis">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">11</span>
+          <h2 class="section-title">Redis & Caching</h2>
+          <p class="section-desc">Making things fast with in-memory storage.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Why caching</h3>
+          <p class="concept-text">Every time your app queries a database, it waits for the disk to find the data and send it back. This takes milliseconds, which adds up fast when you have thousands of users. Caching stores frequently accessed data in memory (RAM), which is orders of magnitude faster than disk reads. The tradeoff is that RAM is expensive and limited, so you can only cache what matters most.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Cache-aside pattern</h3>
+          <p class="concept-text">The most common caching strategy is cache aside. Your app checks the cache first. If the data is there (a cache hit), return it immediately. If not (a cache miss), query the database, store the result in the cache for next time, and return it to the user.</p>
+          <div class="cache-flow" id="cacheFlow">
+            <div class="cache-flow-step">
+              <div class="cache-flow-num cache-hit">1</div>
+              <span>App receives request for data</span>
+            </div>
+            <div class="cache-flow-arrow">↓</div>
+            <div class="cache-flow-step">
+              <div class="cache-flow-num cache-hit">2</div>
+              <span>Check Redis cache first</span>
+            </div>
+            <div class="cache-flow-arrow">↓</div>
+            <div class="cache-flow-branch">
+              <div class="cache-branch-card cache-branch-hit">
+                <strong>Cache Hit</strong><br>Return data instantly
+              </div>
+              <div class="cache-branch-card cache-branch-miss">
+                <strong>Cache Miss</strong><br>Query database
+              </div>
+            </div>
+            <div class="cache-flow-arrow">↓</div>
+            <div class="cache-flow-step">
+              <div class="cache-flow-num cache-miss">3</div>
+              <span>Store result in cache for next time (with TTL)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Data structures</h3>
+          <p class="concept-text">Redis is not just a simple key value store. It supports rich data structures that make it useful for many different caching patterns.</p>
+          <div class="redis-structures">
+            <div class="redis-struct-card">
+              <span class="redis-struct-name">Strings</span>
+              <p class="redis-struct-desc">Simple key:value pairs. Perfect for session tokens, counters, and flags.</p>
+              <span class="redis-struct-example">SET session:abc123 "user_42"</span>
+            </div>
+            <div class="redis-struct-card">
+              <span class="redis-struct-name">Lists</span>
+              <p class="redis-struct-desc">Ordered sequences. Used for message queues, activity feeds, and recent items.</p>
+              <span class="redis-struct-example">LPUSH queue:emails "msg_1"</span>
+            </div>
+            <div class="redis-struct-card">
+              <span class="redis-struct-name">Sets</span>
+              <p class="redis-struct-desc">Unique items. Great for tags, tracking unique visitors, and deduplication.</p>
+              <span class="redis-struct-example">SADD tags:post_1 "javascript"</span>
+            </div>
+            <div class="redis-struct-card">
+              <span class="redis-struct-name">Hashes</span>
+              <p class="redis-struct-desc">Objects with fields. Store user profiles, product details, and settings.</p>
+              <span class="redis-struct-example">HSET user:42 name "Alice"</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Speed comparison</h3>
+          <p class="concept-text">The performance difference between Redis and traditional databases is dramatic. Redis operates entirely in memory, while databases must access disk storage.</p>
+          <div class="speed-chart">
+            <div class="speed-bar-row">
+              <span class="speed-bar-label">Redis</span>
+              <div class="speed-bar-track">
+                <div class="speed-bar-fill" style="background: var(--red); --bar-width: 98%">~0.1ms</div>
+              </div>
+              <span class="speed-bar-value">100,000 ops/sec</span>
+            </div>
+            <div class="speed-bar-row">
+              <span class="speed-bar-label">PostgreSQL</span>
+              <div class="speed-bar-track">
+                <div class="speed-bar-fill" style="background: var(--blue); --bar-width: 35%">~5ms</div>
+              </div>
+              <span class="speed-bar-value">10,000 ops/sec</span>
+            </div>
+            <div class="speed-bar-row">
+              <span class="speed-bar-label">Disk Read</span>
+              <div class="speed-bar-track">
+                <div class="speed-bar-fill" style="background: var(--amber); --bar-width: 8%">~20ms</div>
+              </div>
+              <span class="speed-bar-value">500 ops/sec</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> Redis is not a replacement for your database. It is a companion. Use your database as the source of truth and Redis as a fast shortcut for frequently accessed data.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: Vector Databases & AI -->
+    <section class="section" id="vector-db">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">12</span>
+          <h2 class="section-title">Vector Databases & AI</h2>
+          <p class="section-desc">How AI finds similar things.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">What are embeddings</h3>
+          <p class="concept-text">AI models convert text, images, and other data into arrays of numbers called vectors or embeddings. Each embedding captures the semantic meaning of the content. Similar items have similar vectors, even if the exact words or pixels are different. This is how AI knows that "kitten" and "cat" are related, or that two images both contain dogs.</p>
+          <div class="scatter-plot">
+            <span class="scatter-axis-label" style="bottom: 10px; left: 50%; transform: translateX(-50%)">Dimension 1</span>
+            <span class="scatter-axis-label" style="left: 10px; top: 50%; transform: rotate(-90deg)">Dimension 2</span>
+            <div class="scatter-cluster" style="top: 15%; left: 10%; width: 120px; height: 100px; border-color: var(--green)"></div>
+            <div class="scatter-cluster" style="top: 55%; left: 60%; width: 140px; height: 110px; border-color: var(--blue)"></div>
+            <div class="scatter-point" style="top: 25%; left: 15%; background: var(--green)" data-label="cat"></div>
+            <div class="scatter-point" style="top: 30%; left: 20%; background: var(--green)" data-label="kitten"></div>
+            <div class="scatter-point" style="top: 20%; left: 22%; background: var(--green)" data-label="dog"></div>
+            <div class="scatter-point" style="top: 35%; left: 18%; background: var(--green)" data-label="puppy"></div>
+            <div class="scatter-point" style="top: 60%; left: 65%; background: var(--blue)" data-label="JavaScript"></div>
+            <div class="scatter-point" style="top: 65%; left: 70%; background: var(--blue)" data-label="Python"></div>
+            <div class="scatter-point" style="top: 70%; left: 68%; background: var(--blue)" data-label="TypeScript"></div>
+            <div class="scatter-point" style="top: 58%; left: 75%; background: var(--blue)" data-label="coding"></div>
+            <div class="scatter-point" style="top: 45%; left: 42%; background: var(--amber)" data-label="robot"></div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Similarity search</h3>
+          <p class="concept-text">Traditional databases search for exact matches. Vector databases search for similarity. Instead of asking "does this field equal this value", you ask "what are the 10 most similar items to this embedding". This powers semantic search, recommendation engines, and AI apps that understand context.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">typescript</span>
+            </div>
+            <pre><code>// Convert user query to embedding
+const queryEmbedding = await embed("running shoes");
+
+// Find 5 most similar products
+const results = await vectorDB.search({
+  vector: queryEmbedding,
+  limit: 5,
+  threshold: 0.8  // Only return strong matches
+});</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">RAG pipeline</h3>
+          <p class="concept-text">RAG (Retrieval Augmented Generation) is the technique that lets AI answer questions about your specific data. Instead of relying only on what the model learned during training, RAG retrieves relevant context from your vector database and includes it in the prompt.</p>
+          <div class="rag-pipeline" id="ragPipeline">
+            <div class="rag-stage">
+              <span class="rag-stage-icon">❓</span>
+              <span class="rag-stage-label">Query</span>
+              <span class="rag-stage-desc">User asks a question</span>
+            </div>
+            <span class="rag-arrow">→</span>
+            <div class="rag-stage">
+              <span class="rag-stage-icon">🔢</span>
+              <span class="rag-stage-label">Embed</span>
+              <span class="rag-stage-desc">Convert to vector</span>
+            </div>
+            <span class="rag-arrow">→</span>
+            <div class="rag-stage">
+              <span class="rag-stage-icon">🔍</span>
+              <span class="rag-stage-label">Retrieve</span>
+              <span class="rag-stage-desc">Find similar docs</span>
+            </div>
+            <span class="rag-arrow">→</span>
+            <div class="rag-stage">
+              <span class="rag-stage-icon">📄</span>
+              <span class="rag-stage-label">Augment</span>
+              <span class="rag-stage-desc">Add context to prompt</span>
+            </div>
+            <span class="rag-arrow">→</span>
+            <div class="rag-stage">
+              <span class="rag-stage-icon">🤖</span>
+              <span class="rag-stage-label">Generate</span>
+              <span class="rag-stage-desc">LLM writes answer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">SQL vs Vector search</h3>
+          <p class="concept-text">Understanding the difference between exact and semantic search is key to knowing when to use each approach.</p>
+          <div class="search-comparison">
+            <div class="search-side">
+              <div class="search-side-header">SQL (Exact Match)</div>
+              <div class="search-side-content">
+                SELECT * FROM products<br>
+                WHERE name = 'red sneakers';
+              </div>
+            </div>
+            <div class="search-side">
+              <div class="search-side-header">Vector (Similarity)</div>
+              <div class="search-side-content">
+                Find items closest to<br>
+                embed("comfortable running shoes")
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> RAG (Retrieval Augmented Generation) is how AI apps answer questions about your specific data. Instead of relying on what the model was trained on, RAG retrieves relevant context from your vector database and feeds it to the model alongside the question.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13: Docker & Containers -->
+    <section class="section" id="docker">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">13</span>
+          <h2 class="section-title">Docker & Containers</h2>
+          <p class="section-desc">Packaging applications so they run anywhere.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">VMs vs Containers</h3>
+          <p class="concept-text">Virtual machines and containers both isolate applications, but they work very differently. A virtual machine includes an entire guest operating system for each application. This makes VMs heavy (gigabytes) and slow to start (minutes). Containers share the host OS kernel, so they only package the application and its dependencies. This makes containers lightweight (megabytes) and fast to start (seconds).</p>
+          <div class="vm-vs-container">
+            <div class="stack-diagram">
+              <div class="stack-diagram-title">Virtual Machine</div>
+              <div class="stack-apps-row">
+                <div class="stack-app stack-vm-app">App 1</div>
+                <div class="stack-app stack-vm-app">App 2</div>
+                <div class="stack-app stack-vm-app">App 3</div>
+              </div>
+              <div class="stack-apps-row">
+                <div class="stack-app stack-guest-os">Guest OS</div>
+                <div class="stack-app stack-guest-os">Guest OS</div>
+                <div class="stack-app stack-guest-os">Guest OS</div>
+              </div>
+              <div class="stack-layer stack-hypervisor">Hypervisor</div>
+              <div class="stack-layer stack-os">Host OS</div>
+              <div class="stack-layer stack-hardware">Hardware</div>
+            </div>
+            <div class="stack-diagram">
+              <div class="stack-diagram-title">Container</div>
+              <div class="stack-apps-row">
+                <div class="stack-app stack-container-app">App 1</div>
+                <div class="stack-app stack-container-app">App 2</div>
+                <div class="stack-app stack-container-app">App 3</div>
+              </div>
+              <div class="stack-layer stack-docker-engine">Docker Engine</div>
+              <div class="stack-layer stack-os">Host OS</div>
+              <div class="stack-layer stack-hardware">Hardware</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Image layers</h3>
+          <p class="concept-text">Docker images are built in layers. Each instruction in a Dockerfile creates a new layer. Layers are cached: if you change your code but not your dependencies, Docker only rebuilds the code layer. Everything below stays cached, making rebuilds fast.</p>
+          <div class="image-layers">
+            <div class="image-layer image-layer-base">
+              <span class="image-layer-size">72 MB</span>
+              <span class="image-layer-cmd">FROM node:20-alpine</span>
+            </div>
+            <div class="image-layer image-layer-deps">
+              <span class="image-layer-size">45 MB</span>
+              <span class="image-layer-cmd">RUN npm install</span>
+            </div>
+            <div class="image-layer image-layer-code">
+              <span class="image-layer-size">2 MB</span>
+              <span class="image-layer-cmd">COPY . /app</span>
+            </div>
+            <div class="image-layer image-layer-config">
+              <span class="image-layer-size">1 KB</span>
+              <span class="image-layer-cmd">EXPOSE 3000</span>
+            </div>
+            <div class="image-layer image-layer-run">
+              <span class="image-layer-size">0 B</span>
+              <span class="image-layer-cmd">CMD ["node", "server.js"]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Dockerfile</h3>
+          <p class="concept-text">A Dockerfile is the recipe for building an image. Each line is an instruction. FROM specifies the base image. WORKDIR sets the working directory. COPY brings files in. RUN executes commands during the build. CMD defines what runs when a container starts.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">Dockerfile</span>
+            </div>
+            <pre><code># Start from a Node.js base image
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files first (for layer caching)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Start the server
+CMD ["node", "server.js"]</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Docker Compose</h3>
+          <p class="concept-text">Most applications need multiple services: a web server, a database, a cache. Docker Compose lets you define all of them in one file and start them with a single command. Each service gets its own container. They can talk to each other by name.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">docker-compose.yml</span>
+            </div>
+            <pre><code>version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://postgres:secret@db:5432/myapp
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: myapp
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  postgres_data:</code></pre>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> Containers solve the "it works on my machine" problem. The Dockerfile is the recipe: given the same Dockerfile, every machine will build an identical environment.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 14: CI/CD Pipelines -->
+    <section class="section" id="cicd">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">14</span>
+          <h2 class="section-title">CI/CD Pipelines</h2>
+          <p class="section-desc">Automating the path from code to production.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Pipeline stages</h3>
+          <p class="concept-text">A CI/CD pipeline is an automated assembly line for your code. Every time you push code, it goes through a series of stages. Lint checks code style. Test runs your test suite. Build compiles and packages your application. Deploy pushes it to production. Each stage must pass before the next one starts.</p>
+          <div class="pipeline-diagram" id="cicdPipeline">
+            <div class="pipeline-step">
+              <div class="pipeline-step-status pipeline-status-pass"></div>
+              <span class="pipeline-step-icon">📋</span>
+              <span class="pipeline-step-label">Lint</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step">
+              <div class="pipeline-step-status pipeline-status-pass"></div>
+              <span class="pipeline-step-icon">🧪</span>
+              <span class="pipeline-step-label">Test</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step">
+              <div class="pipeline-step-status pipeline-status-pass"></div>
+              <span class="pipeline-step-icon">🔨</span>
+              <span class="pipeline-step-label">Build</span>
+            </div>
+            <span class="pipeline-arrow">→</span>
+            <div class="pipeline-step">
+              <div class="pipeline-step-status pipeline-status-pending"></div>
+              <span class="pipeline-step-icon">🚀</span>
+              <span class="pipeline-step-label">Deploy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">GitHub Actions</h3>
+          <p class="concept-text">GitHub Actions runs your pipeline every time you push code. You define the pipeline in a YAML file. Jobs are made up of steps: check out code, install dependencies, run tests, build Docker images, deploy. GitHub provides free runners to execute these steps.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-lang">.github/workflows/deploy.yml</span>
+            </div>
+            <pre><code>name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm ci
+      - run: npm test
+      - run: docker build -t myapp:latest .
+      - run: docker push myapp:latest
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            docker pull myapp:latest
+            docker-compose up -d</code></pre>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">When things fail</h3>
+          <p class="concept-text">If any stage fails, the pipeline stops. Subsequent stages are skipped. Broken code never reaches production. You fix the issue, push again, and the pipeline reruns.</p>
+          <div class="failure-scenario">
+            <div class="failure-header">⚠️ Pipeline Failed: Test Stage</div>
+            <div class="failure-steps">
+              <div class="failure-step failure-step-pass">
+                <span class="failure-step-icon">✓</span>
+                <span>Lint: 0 errors found</span>
+              </div>
+              <div class="failure-step failure-step-fail">
+                <span class="failure-step-icon">✗</span>
+                <span>Test: 2 of 48 tests failed</span>
+              </div>
+              <div class="failure-step failure-step-skip">
+                <span class="failure-step-icon">○</span>
+                <span>Build: skipped</span>
+              </div>
+              <div class="failure-step failure-step-skip">
+                <span class="failure-step-icon">○</span>
+                <span>Deploy: skipped</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> CI/CD removes human error from deployments. Every change goes through the same automated checks. No more "I forgot to run tests" or "I deployed the wrong branch."
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 15: From Git Push to Live Site -->
+    <section class="section" id="deploy-flow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">15</span>
+          <h2 class="section-title">From Git Push to Live Site</h2>
+          <p class="section-desc">The complete journey from your editor to production.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The deployment flow</h3>
+          <p class="concept-text">This is how modern web applications go from your laptop to serving users. Every step is automated. You push code, and minutes later users see the new version.</p>
+          <div class="deploy-flow" id="deployFlow">
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--green-dim); color: var(--green)">💻</div>
+              <div class="deploy-step-content">
+                <strong>git push origin main</strong>
+                <p>Developer pushes code from their laptop.</p>
+              </div>
+              <span class="deploy-step-where">Local</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--purple-dim); color: var(--purple)">🐙</div>
+              <div class="deploy-step-content">
+                <strong>GitHub receives push</strong>
+                <p>Code is stored and GitHub Actions triggers.</p>
+              </div>
+              <span class="deploy-step-where">GitHub</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--amber-dim); color: var(--amber)">🧪</div>
+              <div class="deploy-step-content">
+                <strong>CI runs tests</strong>
+                <p>Linting, unit tests, integration tests.</p>
+              </div>
+              <span class="deploy-step-where">CI Runner</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--blue-dim); color: var(--blue)">🐳</div>
+              <div class="deploy-step-content">
+                <strong>Docker image built</strong>
+                <p>Application packaged into a container image.</p>
+              </div>
+              <span class="deploy-step-where">CI Runner</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--purple-dim); color: var(--purple)">📦</div>
+              <div class="deploy-step-content">
+                <strong>Image pushed to registry</strong>
+                <p>Container image stored in Docker Hub or GitHub Packages.</p>
+              </div>
+              <span class="deploy-step-where">Registry</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--cyan-dim); color: var(--cyan)">🖥️</div>
+              <div class="deploy-step-content">
+                <strong>Server pulls new image</strong>
+                <p>Production server downloads the new container.</p>
+              </div>
+              <span class="deploy-step-where">VPS</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--green-dim); color: var(--green)">🔄</div>
+              <div class="deploy-step-content">
+                <strong>New container starts</strong>
+                <p>Old container keeps running while new one starts up.</p>
+              </div>
+              <span class="deploy-step-where">VPS</span>
+            </div>
+            <div class="deploy-arrow">↓</div>
+            <div class="deploy-step">
+              <div class="deploy-step-icon" style="background: var(--green-dim); color: var(--green)">✅</div>
+              <div class="deploy-step-content">
+                <strong>Traffic switches to new version</strong>
+                <p>Reverse proxy routes traffic to the new container. Old one stops.</p>
+              </div>
+              <span class="deploy-step-where">VPS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Zero downtime deployment</h3>
+          <p class="concept-text">Users never experience an outage during deployment. The old version keeps serving requests while the new version starts up. Once the new container passes health checks, the reverse proxy switches traffic. From a user's perspective, the site never goes down.</p>
+          <div class="zero-downtime">
+            <div class="timeline-bar">
+              <div class="timeline-segment timeline-old">v1 running</div>
+              <div class="timeline-segment timeline-both">both</div>
+              <div class="timeline-segment timeline-new">v2 running</div>
+            </div>
+            <div class="timeline-labels">
+              <span>Deploy starts</span>
+              <span>Health check passes</span>
+              <span>Cutover complete</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" data-reveal>
+          <strong>Key insight:</strong> This entire flow, from pushing code to serving users, can happen in under two minutes with proper automation. Every section of this guide connects here: HTTP serves the pages, the framework handles routes, the database stores data, Docker packages it, CI/CD automates it.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 16: VPS -->
+    <section class="section" id="vps">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">16</span>
+          <h2 class="section-title">VPS: A Computer in the Cloud</h2>
+          <p class="section-desc">From physical servers to virtual machines.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">How virtualization works</h3>
+
+          <div class="vps-diagram" id="vpsDiagram">
+            <div class="vps-datacenter">
+              <div class="vps-datacenter-label">Data Center</div>
+              <div class="vps-physical">
+                <div class="vps-physical-label">Physical Server (64 CPU, 256GB RAM)</div>
+                <div class="vps-hypervisor">
+                  <span class="vps-hypervisor-label">Hypervisor (KVM)</span>
+                </div>
+                <div class="vps-vms">
+                  <div class="vps-vm vps-vm-mine">
+                    <div class="vps-vm-label">VPS #1 (Mine)</div>
+                    <div class="vps-vm-specs">2 CPU, 4GB RAM</div>
+                  </div>
+                  <div class="vps-vm">
+                    <div class="vps-vm-label">VPS #2</div>
+                    <div class="vps-vm-specs">4 CPU, 8GB RAM</div>
+                  </div>
+                  <div class="vps-vm">
+                    <div class="vps-vm-label">VPS #3</div>
+                    <div class="vps-vm-specs">8 CPU, 16GB RAM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">What is on my VPS</h3>
+
+          <div class="vps-stack">
+            <div class="vps-stack-layer vps-stack-base">
+              <span class="vps-stack-label">VPS (72.62.157.123)</span>
+              <span class="vps-stack-desc">Ubuntu Linux, SSH on port 22</span>
+            </div>
+            <div class="vps-stack-layer vps-stack-dokploy">
+              <span class="vps-stack-label">Dokploy (Self-hosted PaaS)</span>
+              <span class="vps-stack-desc">Web dashboard on :3000</span>
+            </div>
+            <div class="vps-stack-layer vps-stack-traefik">
+              <span class="vps-stack-label">Traefik (Reverse Proxy)</span>
+              <span class="vps-stack-desc">Ports 80 + 443, routes domains to containers, handles HTTPS</span>
+            </div>
+            <div class="vps-stack-containers">
+              <div class="vps-container">
+                <span class="vps-container-label">App Container</span>
+              </div>
+              <div class="vps-container">
+                <span class="vps-container-label">App Container</span>
+              </div>
+              <div class="vps-container">
+                <span class="vps-container-label">DB Container</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout" data-reveal>
+            <div class="callout-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+              </svg>
+            </div>
+            <div class="callout-content">
+              <strong>Dokploy</strong> is a free, open source alternative to Heroku/Vercel. <strong>Traefik</strong> is the reverse proxy that routes domains to containers and handles HTTPS via Let's Encrypt.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 17: Files -->
+    <section class="section" id="files">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">17</span>
+          <h2 class="section-title">My Files: What Lives Where</h2>
+          <p class="section-desc">Three locations, each with a different purpose.</p>
+        </div>
+
+        <div class="file-explorer" data-reveal>
+          <div class="file-tabs">
+            <button class="file-tab active" data-target="macbook-files">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              MacBook
+            </button>
+            <button class="file-tab" data-target="vps-files">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+              VPS
+            </button>
+            <button class="file-tab" data-target="github-files">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </button>
+          </div>
+
+          <div class="file-content" id="macbook-files">
+            <div class="file-tree">
+              <div class="file-tree-item file-folder open">
+                <span class="file-icon">&#128193;</span>
+                <span>/Users/amadejdemsar/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1 open">
+                <span class="file-icon">&#128193;</span>
+                <span>Domain/</span>
+                <span class="file-tag">Personal domain</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Vibe Coding - Apps/</span>
+                <span class="file-tag file-tag-purple">App projects</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Swipe file/</span>
+                <span class="file-tag file-tag-amber">Marketing</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>context/</span>
+                <span class="file-tag file-tag-cyan">Personal context</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1 open">
+                <span class="file-icon">&#128193;</span>
+                <span>.claude/</span>
+                <span class="file-tag file-tag-purple">Claude Code config</span>
+              </div>
+              <div class="file-tree-item file-file indent-2">
+                <span class="file-icon">&#128196;</span>
+                <span>CLAUDE.md</span>
+                <span class="file-tag">Global instructions</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>agents/</span>
+                <span class="file-tag">7 custom agents</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>skills/</span>
+                <span class="file-tag">3 skills</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>hooks/</span>
+                <span class="file-tag">2 hooks</span>
+              </div>
+              <div class="file-tree-item file-file indent-1">
+                <span class="file-icon">&#128196;</span>
+                <span>.claude.json</span>
+                <span class="file-tag file-tag-purple">Main config</span>
+              </div>
+              <div class="file-tree-item file-file indent-1">
+                <span class="file-icon">&#128196;</span>
+                <span>.ssh/config</span>
+                <span class="file-tag file-tag-amber">SSH shortcuts</span>
+              </div>
+
+              <div class="file-tree-divider"></div>
+
+              <div class="file-tree-item file-folder open">
+                <span class="file-icon">&#128193;</span>
+                <span>/Users/Shared/Domain/</span>
+                <span class="file-tag file-tag-green">Synced location</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1 synced">
+                <span class="file-icon">&#128193;</span>
+                <span>Context/</span>
+                <span class="file-tag file-tag-green">&#x21C4; Syncs to VPS</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Knowledge/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Me/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Plans/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Projects/</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="file-content hidden" id="vps-files">
+            <div class="file-tree">
+              <div class="file-tree-item file-folder open">
+                <span class="file-icon">&#128193;</span>
+                <span>/root/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1 synced">
+                <span class="file-icon">&#128193;</span>
+                <span>Context/</span>
+                <span class="file-tag file-tag-green">&#x21C4; Synced FROM MacBook</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Knowledge/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Me/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-2">
+                <span class="file-icon">&#128193;</span>
+                <span>Plans/</span>
+              </div>
+
+              <div class="file-tree-divider"></div>
+
+              <div class="file-tree-item file-folder open">
+                <span class="file-icon">&#128230;</span>
+                <span>Docker Containers (via Dokploy)</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1">
+                <span class="file-icon">&#128230;</span>
+                <span>Fitness App</span>
+                <span class="file-tag file-tag-blue">from GitHub</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1">
+                <span class="file-icon">&#128230;</span>
+                <span>Nevron Scrape</span>
+                <span class="file-tag file-tag-blue">from GitHub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="file-content hidden" id="github-files">
+            <div class="file-tree">
+              <div class="file-tree-item file-folder open">
+                <span class="file-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </span>
+                <span>amadejdemsar-create/</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1">
+                <span class="file-icon">&#128193;</span>
+                <span>fitness-app</span>
+                <span class="file-tag file-tag-green">&#x2192; Dokploy auto-deploy</span>
+              </div>
+              <div class="file-tree-item file-folder indent-1">
+                <span class="file-icon">&#128193;</span>
+                <span>nevron-scrape</span>
+                <span class="file-tag file-tag-green">&#x2192; Dokploy auto-deploy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 18: Connections -->
+    <section class="section" id="connections">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">18</span>
+          <h2 class="section-title">Connection Methods</h2>
+          <p class="section-desc">How my machines talk to each other.</p>
+        </div>
+
+        <!-- SSH -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">SSH: Secure Shell</h3>
+          <p class="concept-text">Encrypted remote terminal. You type commands locally, they execute on the VPS.</p>
+
+          <div class="ssh-handshake" id="sshHandshake">
+            <div class="ssh-party ssh-client">
+              <div class="ssh-party-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <span>My MacBook</span>
+            </div>
+
+            <div class="ssh-steps">
+              <div class="ssh-step" data-ssh-step="1">
+                <div class="ssh-arrow ssh-arrow-right"></div>
+                <span class="ssh-step-label">1. "I want to connect" (ssh vps)</span>
+              </div>
+              <div class="ssh-step" data-ssh-step="2">
+                <div class="ssh-arrow ssh-arrow-left"></div>
+                <span class="ssh-step-label">2. Server sends a challenge</span>
+              </div>
+              <div class="ssh-step" data-ssh-step="3">
+                <div class="ssh-arrow ssh-arrow-right"></div>
+                <span class="ssh-step-label">3. Sign with PRIVATE key</span>
+              </div>
+              <div class="ssh-step" data-ssh-step="4">
+                <div class="ssh-arrow ssh-arrow-left"></div>
+                <span class="ssh-step-label">4. Verified! ACCESS GRANTED</span>
+              </div>
+              <div class="ssh-step ssh-step-connected" data-ssh-step="5">
+                <div class="ssh-arrow ssh-arrow-both"></div>
+                <span class="ssh-step-label">5. Encrypted terminal session</span>
+              </div>
+            </div>
+
+            <div class="ssh-party ssh-server">
+              <div class="ssh-party-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+              </div>
+              <span>VPS</span>
+            </div>
+          </div>
+
+          <div class="code-block" data-reveal>
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-title">~/.ssh/config</span>
+            </div>
+            <pre class="code-content"><code>Host vps
+    HostName 72.62.157.123
+    User root
+    IdentityFile ~/.ssh/id_ed25519</code></pre>
+          </div>
+
+          <div class="key-pair-explain" data-reveal>
+            <div class="key-card key-private">
+              <div class="key-icon">&#128274;</div>
+              <h4>Private Key</h4>
+              <code>~/.ssh/id_ed25519</code>
+              <p>NEVER leaves your machine. Like the only key to a lock.</p>
+            </div>
+            <div class="key-card key-public">
+              <div class="key-icon">&#128275;</div>
+              <h4>Public Key</h4>
+              <code>~/.ssh/id_ed25519.pub</code>
+              <p>Installed on servers. Like giving someone a padlock only your key opens.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SSH Tunneling -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">SSH Tunneling</h3>
+          <p class="concept-text">Make remote services appear local (or vice versa).</p>
+
+          <div class="tunnel-diagram">
+            <div class="tunnel-side">
+              <div class="tunnel-label">My Laptop</div>
+              <div class="tunnel-port">:5433</div>
+            </div>
+            <div class="tunnel-pipe">
+              <div class="tunnel-pipe-inner">
+                <span>SSH Tunnel (encrypted)</span>
+              </div>
+              <div class="tunnel-data-flow"></div>
+            </div>
+            <div class="tunnel-side">
+              <div class="tunnel-label">VPS</div>
+              <div class="tunnel-port">:5432</div>
+              <div class="tunnel-service">PostgreSQL</div>
+            </div>
+          </div>
+
+          <div class="code-block" data-reveal>
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-dot yellow"></span>
+              <span class="code-dot green"></span>
+              <span class="code-title">Terminal</span>
+            </div>
+            <pre class="code-content"><code><span class="code-comment"># Access VPS's PostgreSQL on my laptop at port 5433</span>
+ssh -L 5433:localhost:5432 vps</code></pre>
+          </div>
+        </div>
+
+        <!-- Tailscale -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Tailscale: Mesh VPN</h3>
+          <p class="concept-text">Creates a private encrypted network between all your devices. Currently installed but not active.</p>
+
+          <div class="vpn-comparison">
+            <div class="vpn-type">
+              <h4>Traditional VPN</h4>
+              <div class="vpn-diagram vpn-traditional">
+                <div class="vpn-node vpn-hub">VPN Server</div>
+                <div class="vpn-spokes">
+                  <div class="vpn-node vpn-spoke">PC</div>
+                  <div class="vpn-node vpn-spoke">VPS</div>
+                  <div class="vpn-node vpn-spoke">Phone</div>
+                </div>
+                <p class="vpn-caption">All traffic through one point</p>
+              </div>
+            </div>
+            <div class="vpn-vs">vs</div>
+            <div class="vpn-type">
+              <h4>Tailscale Mesh</h4>
+              <div class="vpn-diagram vpn-mesh">
+                <div class="vpn-mesh-nodes">
+                  <div class="vpn-node vpn-mesh-node">Laptop</div>
+                  <div class="vpn-mesh-line-h"></div>
+                  <div class="vpn-node vpn-mesh-node">VPS</div>
+                </div>
+                <div class="vpn-mesh-lines-v">
+                  <div class="vpn-mesh-line-d"></div>
+                  <div class="vpn-mesh-line-d"></div>
+                </div>
+                <div class="vpn-node vpn-mesh-node">Phone</div>
+                <p class="vpn-caption">Devices talk directly (P2P)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison table -->
+        <div class="comparison-table" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>What It Does</th>
+                <th>Speed</th>
+                <th>My Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SSH</strong></td>
+                <td>Remote terminal + tunnels</td>
+                <td>Fast</td>
+                <td><span class="status-badge status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tailscale</strong></td>
+                <td>Mesh VPN, private network</td>
+                <td>Very fast (P2P)</td>
+                <td><span class="status-badge status-installed">Installed</span></td>
+              </tr>
+              <tr>
+                <td><strong>Cloudflare Tunnel</strong></td>
+                <td>Expose services, no open ports</td>
+                <td>Fast</td>
+                <td><span class="status-badge status-none">Not set up</span></td>
+              </tr>
+              <tr>
+                <td><strong>ngrok</strong></td>
+                <td>Public URL for local dev</td>
+                <td>Good</td>
+                <td><span class="status-badge status-none">Not set up</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 19: File Syncing -->
+    <section class="section" id="syncing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">19</span>
+          <h2 class="section-title">File Syncing</h2>
+          <p class="section-desc">Keeping things in sync across machines.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Syncthing: P2P File Sync</h3>
+          <p class="concept-text">Open source, peer-to-peer file sync. No cloud. Files sync directly between devices, encrypted.</p>
+
+          <div class="sync-diagram" id="syncDiagram">
+            <div class="sync-device sync-mac">
+              <div class="sync-device-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                MacBook
+              </div>
+              <div class="sync-path">/Users/Shared/Domain/Context/</div>
+              <div class="sync-files">
+                <div class="sync-file">Knowledge/</div>
+                <div class="sync-file">Me/</div>
+                <div class="sync-file">Plans/</div>
+                <div class="sync-file">Projects/</div>
+              </div>
+            </div>
+
+            <div class="sync-pipe">
+              <div class="sync-pipe-label">Encrypted P2P</div>
+              <div class="sync-pipe-line">
+                <div class="sync-packet sync-packet-right"></div>
+                <div class="sync-packet sync-packet-left"></div>
+              </div>
+              <div class="sync-pipe-label">Real-time sync</div>
+            </div>
+
+            <div class="sync-device sync-vps">
+              <div class="sync-device-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+                VPS (dokploy-vps)
+              </div>
+              <div class="sync-path">Context/</div>
+              <div class="sync-files">
+                <div class="sync-file">Knowledge/</div>
+                <div class="sync-file">Me/</div>
+                <div class="sync-file">Plans/</div>
+                <div class="sync-file">Projects/</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Syncthing vs Git -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Why Syncthing for notes, Git for code</h3>
+
+          <div class="vs-cards">
+            <div class="vs-card vs-card-green">
+              <h4>Syncthing (Context/notes)</h4>
+              <ul>
+                <li>Always in sync, no manual push/pull</li>
+                <li>Works with any file type</li>
+                <li>No commit messages needed</li>
+                <li>P2P, no central server</li>
+              </ul>
+              <span class="vs-best">Best for: notes, docs, PDFs, personal data</span>
+            </div>
+            <div class="vs-card vs-card-blue">
+              <h4>Git + GitHub (Code)</h4>
+              <ul>
+                <li>Version history</li>
+                <li>Branching</li>
+                <li>Code review (PRs)</li>
+                <li>Triggers Dokploy auto-deploy</li>
+              </ul>
+              <span class="vs-best">Best for: source code, collaborative work</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-table" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Direction</th>
+                <th>Real-time?</th>
+                <th>Delta Sync?</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-highlight">
+                <td><strong>Syncthing</strong></td>
+                <td>Bidirectional</td>
+                <td>Yes (continuous)</td>
+                <td>Yes (block-level)</td>
+                <td>Keeping folders in sync</td>
+              </tr>
+              <tr>
+                <td><strong>rsync</strong></td>
+                <td>One-way per run</td>
+                <td>No (manual/cron)</td>
+                <td>Yes (only diffs)</td>
+                <td>Deployments, backups</td>
+              </tr>
+              <tr>
+                <td><strong>Git/GitHub</strong></td>
+                <td>Via central repo</td>
+                <td>No (manual push/pull)</td>
+                <td>Yes (diffs)</td>
+                <td>Code, version control</td>
+              </tr>
+              <tr>
+                <td><strong>SSHFS</strong></td>
+                <td>Mount (live)</td>
+                <td>Yes (live mount)</td>
+                <td>N/A</td>
+                <td>Quick edits, browsing</td>
+              </tr>
+              <tr>
+                <td><strong>SCP</strong></td>
+                <td>One-way</td>
+                <td>No (manual)</td>
+                <td>No (full copy)</td>
+                <td>Single file transfers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 20: DNS & HTTPS -->
+    <section class="section" id="dns-https">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">20</span>
+          <h2 class="section-title">Domains, DNS & HTTPS</h2>
+          <p class="section-desc">How the internet finds your website and secures the connection.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">DNS Resolution: How domains become IP addresses</h3>
+
+          <div class="dns-simulation" id="dnsSimulation">
+            <div class="dns-input">
+              <div class="dns-browser-bar">
+                <span class="dns-url">app.example.com</span>
+              </div>
+            </div>
+
+            <div class="dns-chain">
+              <div class="dns-step" data-dns-step="1">
+                <div class="dns-node dns-node-cache">
+                  <span class="dns-node-icon">&#128196;</span>
+                  <span class="dns-node-label">Browser Cache</span>
+                </div>
+                <div class="dns-result">Not found</div>
+              </div>
+              <div class="dns-arrow">&#x25BC;</div>
+              <div class="dns-step" data-dns-step="2">
+                <div class="dns-node dns-node-cache">
+                  <span class="dns-node-icon">&#128187;</span>
+                  <span class="dns-node-label">OS Cache</span>
+                </div>
+                <div class="dns-result">Not found</div>
+              </div>
+              <div class="dns-arrow">&#x25BC;</div>
+              <div class="dns-step" data-dns-step="3">
+                <div class="dns-node dns-node-resolver">
+                  <span class="dns-node-icon">&#128269;</span>
+                  <span class="dns-node-label">Recursive Resolver</span>
+                </div>
+                <div class="dns-result">Asking root servers...</div>
+              </div>
+              <div class="dns-arrow">&#x25BC;</div>
+              <div class="dns-step" data-dns-step="4">
+                <div class="dns-node dns-node-root">
+                  <span class="dns-node-icon">&#127760;</span>
+                  <span class="dns-node-label">Root Nameserver</span>
+                </div>
+                <div class="dns-result">"Ask .com TLD"</div>
+              </div>
+              <div class="dns-arrow">&#x25BC;</div>
+              <div class="dns-step" data-dns-step="5">
+                <div class="dns-node dns-node-tld">
+                  <span class="dns-node-icon">.com</span>
+                  <span class="dns-node-label">TLD Server</span>
+                </div>
+                <div class="dns-result">"Ask ns1.provider.com"</div>
+              </div>
+              <div class="dns-arrow">&#x25BC;</div>
+              <div class="dns-step" data-dns-step="6">
+                <div class="dns-node dns-node-auth">
+                  <span class="dns-node-icon">&#9989;</span>
+                  <span class="dns-node-label">Authoritative NS</span>
+                </div>
+                <div class="dns-result dns-result-final">A record: 72.62.157.123</div>
+              </div>
+            </div>
+
+            <div class="dns-final">
+              <p>Browser connects to <strong>72.62.157.123</strong></p>
+              <p>Traefik reads the domain, routes to the right container</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DNS Record Types -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">DNS Record Types</h3>
+          <div class="record-cards">
+            <div class="record-card">
+              <span class="record-type">A</span>
+              <span class="record-desc">Domain &#x2192; IPv4 address</span>
+              <code>app.com &#x2192; 72.62.157.123</code>
+            </div>
+            <div class="record-card">
+              <span class="record-type">CNAME</span>
+              <span class="record-desc">Domain &#x2192; another domain</span>
+              <code>www.app.com &#x2192; app.com</code>
+            </div>
+            <div class="record-card">
+              <span class="record-type">MX</span>
+              <span class="record-desc">Where to send email</span>
+              <code>app.com &#x2192; mail.google.com</code>
+            </div>
+            <div class="record-card">
+              <span class="record-type">TXT</span>
+              <span class="record-desc">Verification strings</span>
+              <code>SPF, DKIM, ownership proof</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTTPS -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">HTTPS: How encryption works</h3>
+
+          <div class="tls-handshake" id="tlsHandshake">
+            <div class="tls-party">
+              <span>&#128187; Browser</span>
+            </div>
+            <div class="tls-steps">
+              <div class="tls-step" data-tls-step="1">
+                <div class="tls-arrow tls-arrow-right"></div>
+                <span>"Hello, I support TLS 1.3"</span>
+              </div>
+              <div class="tls-step" data-tls-step="2">
+                <div class="tls-arrow tls-arrow-left"></div>
+                <span>Certificate + public key</span>
+              </div>
+              <div class="tls-step" data-tls-step="3">
+                <div class="tls-arrow tls-arrow-check"></div>
+                <span>Browser verifies: trusted CA?</span>
+              </div>
+              <div class="tls-step" data-tls-step="4">
+                <div class="tls-arrow tls-arrow-both"></div>
+                <span>Key exchange (Diffie-Hellman)</span>
+              </div>
+              <div class="tls-step tls-step-encrypted" data-tls-step="5">
+                <div class="tls-arrow tls-arrow-encrypted"></div>
+                <span>Everything encrypted from here</span>
+              </div>
+            </div>
+            <div class="tls-party">
+              <span>&#128421; Server</span>
+            </div>
+          </div>
+
+          <div class="callout" data-reveal>
+            <div class="callout-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+              </svg>
+            </div>
+            <div class="callout-content">
+              <strong>Let's Encrypt</strong> (used by Traefik/Dokploy) provides free HTTPS certificates. Traefik requests a cert, proves domain ownership, and auto-renews every 60 days. Zero manual work.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 21: Claude Code -->
+    <section class="section" id="claude-code">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">21</span>
+          <h2 class="section-title">Claude Code: Deep Dive</h2>
+          <p class="section-desc">An agentic harness around Anthropic's Claude language models.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">How it works</h3>
+          <p class="concept-text">When you type <code>claude</code> in Terminal, you launch a local Node.js process. ALL reasoning happens on Anthropic's servers. The local process provides tools, context management, permissions, and execution.</p>
+
+          <div class="claude-architecture" id="claudeArchitecture">
+            <div class="claude-layer claude-terminal">
+              <div class="claude-layer-label">Your Terminal</div>
+              <div class="claude-input">
+                <span class="claude-prompt">$ </span>
+                <span class="claude-typed">"fix the failing tests"</span>
+              </div>
+            </div>
+
+            <div class="claude-layer claude-process">
+              <div class="claude-layer-label">Claude Code (local Node.js)</div>
+
+              <div class="claude-flow">
+                <div class="claude-flow-step">
+                  <div class="claude-flow-icon" style="--flow-color: var(--purple)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  </div>
+                  <span>Build system prompt</span>
+                  <small>CLAUDE.md + Memory + MCP tools + History</small>
+                </div>
+                <div class="claude-flow-arrow">&#x25BC;</div>
+                <div class="claude-flow-step">
+                  <div class="claude-flow-icon" style="--flow-color: var(--blue)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <span>API call to Anthropic</span>
+                  <small>Send prompt + context</small>
+                </div>
+                <div class="claude-flow-arrow">&#x25BC;</div>
+                <div class="claude-flow-step">
+                  <div class="claude-flow-icon" style="--flow-color: var(--amber)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </div>
+                  <span>Execute tools locally</span>
+                  <small>Read files, Edit code, Run tests...</small>
+                </div>
+                <div class="claude-flow-arrow">&#x25BC;</div>
+                <div class="claude-flow-step">
+                  <div class="claude-flow-icon" style="--flow-color: var(--green)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  </div>
+                  <span>Feed results back</span>
+                  <small>Loop until done</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agentic Loop -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The Agentic Loop</h3>
+          <div class="agentic-loop" id="agenticLoop">
+            <div class="loop-step loop-gather">
+              <div class="loop-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              </div>
+              <span>Gather Context</span>
+              <small>read, search</small>
+            </div>
+            <div class="loop-arrow">&#x25B6;</div>
+            <div class="loop-step loop-act">
+              <div class="loop-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <span>Take Action</span>
+              <small>edit, run, create</small>
+            </div>
+            <div class="loop-arrow">&#x25B6;</div>
+            <div class="loop-step loop-verify">
+              <div class="loop-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              </div>
+              <span>Verify Results</span>
+              <small>test, check output</small>
+            </div>
+            <div class="loop-return">
+              <span>repeat until done</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The Tools System</h3>
+          <div class="tools-grid">
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--purple)">File ops</h4>
+              <div class="tool-items">
+                <span class="tool-item">Read</span>
+                <span class="tool-item">Edit</span>
+                <span class="tool-item">Write</span>
+              </div>
+            </div>
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--blue)">Search</h4>
+              <div class="tool-items">
+                <span class="tool-item">Glob</span>
+                <span class="tool-item">Grep</span>
+              </div>
+            </div>
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--amber)">Execution</h4>
+              <div class="tool-items">
+                <span class="tool-item">Bash</span>
+              </div>
+            </div>
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--cyan)">Web</h4>
+              <div class="tool-items">
+                <span class="tool-item">WebFetch</span>
+                <span class="tool-item">WebSearch</span>
+              </div>
+            </div>
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--green)">Orchestration</h4>
+              <div class="tool-items">
+                <span class="tool-item">Task</span>
+              </div>
+            </div>
+            <div class="tool-category">
+              <h4 class="tool-cat-label" style="--cat-color: var(--pink)">User</h4>
+              <div class="tool-items">
+                <span class="tool-item">AskUserQuestion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Context Window -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Context Window: The Most Important Constraint</h3>
+          <p class="concept-text">Claude Opus 4.6 has a 200K token context window, but quality degrades at 20-40% usage.</p>
+
+          <div class="context-window" id="contextWindow">
+            <div class="context-bar">
+              <div class="context-segment" style="--seg-width: 8%; --seg-color: var(--purple)" data-label="System prompt">
+                <span class="context-seg-label">System</span>
+              </div>
+              <div class="context-segment" style="--seg-width: 12%; --seg-color: var(--blue)" data-label="Conversation history">
+                <span class="context-seg-label">History</span>
+              </div>
+              <div class="context-segment" style="--seg-width: 20%; --seg-color: var(--amber)" data-label="File contents read">
+                <span class="context-seg-label">Files</span>
+              </div>
+              <div class="context-segment" style="--seg-width: 15%; --seg-color: var(--cyan)" data-label="Tool outputs">
+                <span class="context-seg-label">Tools</span>
+              </div>
+              <div class="context-segment context-free" style="--seg-width: 45%; --seg-color: var(--text-dim)" data-label="Free space">
+                <span class="context-seg-label">Free space</span>
+              </div>
+            </div>
+            <div class="context-markers">
+              <div class="context-marker" style="left: 40%">
+                <span class="context-marker-label">Quality zone (&lt;40K)</span>
+              </div>
+              <div class="context-marker context-marker-danger" style="left: 60%">
+                <span class="context-marker-label">Danger zone (&gt;80K)</span>
+              </div>
+            </div>
+            <div class="context-tips">
+              <code>/context</code> shows usage &nbsp;&bull;&nbsp;
+              <code>/compact</code> compresses &nbsp;&bull;&nbsp;
+              <code>/clear</code> starts fresh
+            </div>
+          </div>
+        </div>
+
+        <!-- Config Map -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">My Configuration Map</h3>
+
+          <div class="config-map">
+            <div class="config-group">
+              <div class="config-file">
+                <code>~/.claude.json</code>
+                <span class="config-file-desc">Main config file</span>
+              </div>
+              <div class="config-items">
+                <div class="config-item">
+                  <span class="config-item-label">Global MCPs (10)</span>
+                  <span class="config-item-detail">firecrawl, perplexity, notion, github, dokploy, hostinger, yahoo-finance, coinmarketcap, transcript-api, docker</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">Project settings</span>
+                  <span class="config-item-detail">Fitness App, Nevron Scrape, Swipe file, Domain</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">GitHub repo paths</span>
+                  <span class="config-item-detail">Links GitHub repos to local folders</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-file">
+                <code>~/.claude/settings.json</code>
+                <span class="config-file-desc">User-level settings</span>
+              </div>
+              <div class="config-items">
+                <div class="config-item">
+                  <span class="config-item-label">Hooks (2)</span>
+                  <span class="config-item-detail">SessionStart, PreToolUse (Bash)</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">Settings MCPs (7)</span>
+                  <span class="config-item-detail">swipe-file, context, firecrawl, docker, brave-search, todoist, openaiDeveloperDocs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-file">
+                <code>~/.claude/</code>
+                <span class="config-file-desc">Config directory</span>
+              </div>
+              <div class="config-items">
+                <div class="config-item">
+                  <span class="config-item-label">CLAUDE.md</span>
+                  <span class="config-item-detail">Global instructions for Claude</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">agents/ (7)</span>
+                  <span class="config-item-detail">stock-analyst, crypto-analyst, email, copywriting, design, architect, advisor</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">skills/ (3)</span>
+                  <span class="config-item-detail">prompt-writer, pda, notebooklm</span>
+                </div>
+                <div class="config-item">
+                  <span class="config-item-label">hooks/ (2)</span>
+                  <span class="config-item-detail">maintenance-check.sh, confirm-git-commit.sh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subagents -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Subagents: Parallel Workers</h3>
+          <div class="subagent-diagram">
+            <div class="subagent-main">
+              <span>Main Agent (your conversation)</span>
+            </div>
+            <div class="subagent-branches">
+              <div class="subagent-branch">
+                <div class="subagent-line"></div>
+                <div class="subagent-node" style="--agent-color: var(--cyan)">
+                  <span class="subagent-name">Explore</span>
+                  <span class="subagent-desc">Fast codebase search</span>
+                </div>
+              </div>
+              <div class="subagent-branch">
+                <div class="subagent-line"></div>
+                <div class="subagent-node" style="--agent-color: var(--blue)">
+                  <span class="subagent-name">Plan</span>
+                  <span class="subagent-desc">Research for planning</span>
+                </div>
+              </div>
+              <div class="subagent-branch">
+                <div class="subagent-line"></div>
+                <div class="subagent-node" style="--agent-color: var(--purple)">
+                  <span class="subagent-name">General Purpose</span>
+                  <span class="subagent-desc">All tools, complex tasks</span>
+                </div>
+              </div>
+              <div class="subagent-branch">
+                <div class="subagent-line"></div>
+                <div class="subagent-node" style="--agent-color: var(--amber)">
+                  <span class="subagent-name">Bash</span>
+                  <span class="subagent-desc">Shell commands only</span>
+                </div>
+              </div>
+            </div>
+            <div class="subagent-rule">Subagents cannot spawn other subagents</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 22: MCP -->
+    <section class="section" id="mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">22</span>
+          <h2 class="section-title">MCP: Model Context Protocol</h2>
+          <p class="section-desc">The universal adapter between AI and external services.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">The USB-C of AI</h3>
+          <p class="concept-text">MCP is an open protocol that standardizes how AI apps connect to external tools and data.</p>
+
+          <div class="mcp-comparison">
+            <div class="mcp-before">
+              <h4>Without MCP</h4>
+              <div class="mcp-lines">
+                <div class="mcp-line-item">Claude <span class="mcp-custom">custom</span> GitHub</div>
+                <div class="mcp-line-item">Claude <span class="mcp-custom">custom</span> Slack</div>
+                <div class="mcp-line-item">Claude <span class="mcp-custom">custom</span> Notion</div>
+                <div class="mcp-line-item">Claude <span class="mcp-custom">custom</span> Database</div>
+              </div>
+              <p class="mcp-caption">N integrations = N custom APIs</p>
+            </div>
+            <div class="mcp-after">
+              <h4>With MCP</h4>
+              <div class="mcp-universal">
+                <div class="mcp-hub">Claude <span class="mcp-standard">MCP</span></div>
+                <div class="mcp-services">
+                  <span>GitHub</span>
+                  <span>Slack</span>
+                  <span>Notion</span>
+                  <span>Database</span>
+                  <span>Anything</span>
+                </div>
+              </div>
+              <p class="mcp-caption">1 protocol = unlimited integrations</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transport Types -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">Two Transport Types</h3>
+
+          <div class="transport-cards">
+            <div class="transport-card">
+              <h4>STDIO (local process)</h4>
+              <div class="transport-diagram">
+                <div class="transport-node">Claude Code<br><small>(parent)</small></div>
+                <div class="transport-pipe">
+                  <span>stdin/stdout</span>
+                  <small>JSON-RPC</small>
+                </div>
+                <div class="transport-node">npx server<br><small>(child process)</small></div>
+              </div>
+              <div class="transport-examples">
+                <span>firecrawl</span>
+                <span>perplexity</span>
+                <span>coinmarketcap</span>
+                <span>yahoo-finance</span>
+              </div>
+            </div>
+
+            <div class="transport-card">
+              <h4>HTTP (remote server)</h4>
+              <div class="transport-diagram">
+                <div class="transport-node">Claude Code<br><small>(client)</small></div>
+                <div class="transport-pipe transport-pipe-http">
+                  <span>HTTPS</span>
+                  <small>JSON-RPC</small>
+                </div>
+                <div class="transport-node">Remote server<br><small>(HTTP API)</small></div>
+              </div>
+              <div class="transport-examples">
+                <span>notion</span>
+                <span>github</span>
+                <span>transcript-api</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- My 17 MCP Servers -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">My 17 MCP Servers</h3>
+          <div class="mcp-server-grid">
+            <div class="mcp-server" style="--server-color: var(--amber)">
+              <span class="mcp-server-name">firecrawl</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Web scraping</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--blue)">
+              <span class="mcp-server-name">perplexity</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">AI search</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--green)">
+              <span class="mcp-server-name">hostinger</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Hosting & DNS</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--cyan)">
+              <span class="mcp-server-name">dokploy</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">VPS deploy</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--purple)">
+              <span class="mcp-server-name">notion</span>
+              <span class="mcp-server-type">http</span>
+              <span class="mcp-server-desc">Workspace</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--purple)">
+              <span class="mcp-server-name">github</span>
+              <span class="mcp-server-type">http</span>
+              <span class="mcp-server-desc">Repos & PRs</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--green)">
+              <span class="mcp-server-name">yahoo-finance</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Stock data</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--amber)">
+              <span class="mcp-server-name">coinmarketcap</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Crypto data</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--pink)">
+              <span class="mcp-server-name">transcript-api</span>
+              <span class="mcp-server-type">http</span>
+              <span class="mcp-server-desc">YouTube</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--cyan)">
+              <span class="mcp-server-name">docker</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Containers</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--blue)">
+              <span class="mcp-server-name">swipe-file</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Marketing FS</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--blue)">
+              <span class="mcp-server-name">context</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Personal FS</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--amber)">
+              <span class="mcp-server-name">openaiDocs</span>
+              <span class="mcp-server-type">http</span>
+              <span class="mcp-server-desc">OpenAI docs</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--green)">
+              <span class="mcp-server-name">brave-search</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Search engine</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--pink)">
+              <span class="mcp-server-name">todoist</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Tasks</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--cyan)">
+              <span class="mcp-server-name">puppeteer</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Browser auto</span>
+            </div>
+            <div class="mcp-server" style="--server-color: var(--cyan)">
+              <span class="mcp-server-name">MCP_DOCKER</span>
+              <span class="mcp-server-type">stdio</span>
+              <span class="mcp-server-desc">Docker gateway</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 23: CLI vs MCP -->
+    <section class="section" id="cli-vs-mcp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">23</span>
+          <h2 class="section-title">CLI vs MCP</h2>
+          <p class="section-desc">When to use which, and how they work together.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <div class="comparison-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>CLI (Bash tool)</th>
+                  <th>MCP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Output</strong></td>
+                  <td>Unstructured text</td>
+                  <td>Structured JSON</td>
+                </tr>
+                <tr>
+                  <td><strong>Errors</strong></td>
+                  <td>Exit codes + text</td>
+                  <td>Typed error objects</td>
+                </tr>
+                <tr>
+                  <td><strong>Discovery</strong></td>
+                  <td>--help flag</td>
+                  <td>Automatic tools/list</td>
+                </tr>
+                <tr>
+                  <td><strong>Auth</strong></td>
+                  <td>Varies per tool</td>
+                  <td>Standardized OAuth/keys</td>
+                </tr>
+                <tr>
+                  <td><strong>Ecosystem</strong></td>
+                  <td>Decades of tools</td>
+                  <td>Growing (since Nov 2024)</td>
+                </tr>
+                <tr>
+                  <td><strong>Setup</strong></td>
+                  <td>Install tool, done</td>
+                  <td>Configure server + auth</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">When to use which</h3>
+          <div class="when-cards">
+            <div class="when-card when-cli">
+              <h4>CLI is better for</h4>
+              <ul>
+                <li>Git operations (status, commit, push)</li>
+                <li>Build/test/lint (npm test, cargo build)</li>
+                <li>System admin (file ops, process management)</li>
+                <li>Tools without an MCP server</li>
+                <li>Quick, one-off commands</li>
+              </ul>
+            </div>
+            <div class="when-card when-mcp">
+              <h4>MCP is better for</h4>
+              <ul>
+                <li>Service integrations (Notion, GitHub PRs)</li>
+                <li>Structured data retrieval (JSON objects)</li>
+                <li>Complex APIs (PRs with labels, assignees)</li>
+                <li>Auth-sensitive operations (OAuth flows)</li>
+                <li>Rich responses (not just text)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workflow example -->
+        <div class="concept-block" data-reveal>
+          <h3 class="concept-title">How they work together</h3>
+          <p class="concept-text">Example: fixing a GitHub issue from start to finish.</p>
+
+          <div class="workflow-steps">
+            <div class="workflow-step" data-type="mcp">
+              <span class="workflow-num">1</span>
+              <span class="workflow-type-badge workflow-badge-mcp">MCP</span>
+              <span class="workflow-detail">GitHub: list_issues &#x2192; structured issue data</span>
+            </div>
+            <div class="workflow-step" data-type="builtin">
+              <span class="workflow-num">2</span>
+              <span class="workflow-type-badge workflow-badge-builtin">Built-in</span>
+              <span class="workflow-detail">Read source files &#x2192; understand code</span>
+            </div>
+            <div class="workflow-step" data-type="builtin">
+              <span class="workflow-num">3</span>
+              <span class="workflow-type-badge workflow-badge-builtin">Built-in</span>
+              <span class="workflow-detail">Edit files &#x2192; fix the bug</span>
+            </div>
+            <div class="workflow-step" data-type="cli">
+              <span class="workflow-num">4</span>
+              <span class="workflow-type-badge workflow-badge-cli">CLI</span>
+              <span class="workflow-detail">npm test &#x2192; verify fix works</span>
+            </div>
+            <div class="workflow-step" data-type="cli">
+              <span class="workflow-num">5</span>
+              <span class="workflow-type-badge workflow-badge-cli">CLI</span>
+              <span class="workflow-detail">git add, commit, push &#x2192; commit changes</span>
+            </div>
+            <div class="workflow-step" data-type="mcp">
+              <span class="workflow-num">6</span>
+              <span class="workflow-type-badge workflow-badge-mcp">MCP</span>
+              <span class="workflow-detail">GitHub: create_pull_request &#x2192; create PR</span>
+            </div>
+          </div>
+          <div class="insight-box" data-reveal>
+            Each layer used where it is strongest.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 24: OpenClaw -->
+    <section class="section" id="openclaw">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">24</span>
+          <h2 class="section-title">OpenClaw</h2>
+          <p class="section-desc">Personal AI assistant via messaging. NOT a coding tool.</p>
+        </div>
+
+        <div class="concept-block" data-reveal>
+          <div class="openclaw-comparison">
+            <div class="openclaw-card">
+              <h4>Claude Code</h4>
+              <div class="openclaw-where">Terminal</div>
+              <ul>
+                <li>Write code</li>
+                <li>Debug</li>
+                <li>Deploy</li>
+                <li>Research</li>
+              </ul>
+              <span class="openclaw-category">Software development</span>
+            </div>
+            <div class="openclaw-vs">complementary</div>
+            <div class="openclaw-card">
+              <h4>OpenClaw</h4>
+              <div class="openclaw-where">WhatsApp / Telegram / Slack</div>
+              <ul>
+                <li>"Clear my inbox"</li>
+                <li>"Schedule meeting"</li>
+                <li>"Check me in for flight"</li>
+                <li>Smart home control</li>
+              </ul>
+              <span class="openclaw-category">Personal life automation</span>
+            </div>
+          </div>
+
+          <div class="feature-cards" data-reveal>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--green)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h4>Self-hosted</h4>
+              <p>Your data stays on your machine.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--blue)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h4>50+ Platforms</h4>
+              <p>WhatsApp, Telegram, Slack, Discord, and more.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon" style="--icon-color: var(--purple)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h4>Proactive</h4>
+              <p>Can reach out to you, not just respond.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 25: Quick Reference -->
+    <section class="section" id="reference">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">25</span>
+          <h2 class="section-title">Quick Reference</h2>
+          <p class="section-desc">Commands, paths, and shortcuts at a glance.</p>
+        </div>
+
+        <div class="reference-grid" data-reveal>
+          <div class="reference-group">
+            <h3>Connection Commands</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">Terminal</span>
+              </div>
+              <pre class="code-content"><code><span class="code-comment"># SSH into VPS</span>
+ssh vps
+
+<span class="code-comment"># SSH tunnel (access VPS service locally)</span>
+ssh -L 5433:localhost:5432 vps
+
+<span class="code-comment"># Syncthing UI</span>
+open http://127.0.0.1:8384
+
+<span class="code-comment"># Dokploy dashboard</span>
+http://72.62.157.123:3000</code></pre>
+            </div>
+          </div>
+
+          <div class="reference-group">
+            <h3>Claude Code Commands</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">Claude Code</span>
+              </div>
+              <pre class="code-content"><code><span class="code-comment"># Start Claude Code</span>
+claude
+
+<span class="code-comment"># Session commands</span>
+/context          <span class="code-comment"># Context window usage</span>
+/compact          <span class="code-comment"># Compress conversation</span>
+/clear            <span class="code-comment"># Start fresh</span>
+/mcp              <span class="code-comment"># MCP server status</span>
+
+<span class="code-comment"># Custom slash commands</span>
+/analyze-stock NVDA
+/analyze-crypto SOL
+/market-brief
+/prompt-writer</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="reference-grid" data-reveal>
+          <div class="reference-group">
+            <h3>Docker Commands</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">Terminal</span>
+              </div>
+              <pre class="code-content"><code><span class="code-comment"># Build an image from Dockerfile</span>
+docker build -t myapp:latest .
+
+<span class="code-comment"># Run a container</span>
+docker run -p 3000:3000 myapp:latest
+
+<span class="code-comment"># Start all services</span>
+docker-compose up -d
+
+<span class="code-comment"># View running containers</span>
+docker ps
+
+<span class="code-comment"># View logs</span>
+docker logs -f &lt;container_id&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="reference-group">
+            <h3>SQL Essentials</h3>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">PostgreSQL</span>
+              </div>
+              <pre class="code-content"><code><span class="code-comment"># Read</span>
+SELECT * FROM users WHERE id = 1;
+
+<span class="code-comment"># Create</span>
+INSERT INTO users (name, email)
+VALUES ('Alice', 'alice@mail.com');
+
+<span class="code-comment"># Update</span>
+UPDATE users SET name = 'Bob' WHERE id = 2;
+
+<span class="code-comment"># Delete</span>
+DELETE FROM users WHERE id = 3;
+
+<span class="code-comment"># Join tables</span>
+SELECT u.name, o.product
+FROM users u JOIN orders o
+ON u.id = o.user_id;</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="reference-table" data-reveal>
+          <h3>Key File Locations</h3>
+          <div class="comparison-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>~/.claude.json</code></td><td>Main config: MCPs, project settings, auth</td></tr>
+                <tr><td><code>~/.claude/settings.json</code></td><td>Hooks, additional MCPs, permissions</td></tr>
+                <tr><td><code>~/.claude/CLAUDE.md</code></td><td>Global instructions for Claude</td></tr>
+                <tr><td><code>~/.claude/agents/*.md</code></td><td>Custom agent definitions</td></tr>
+                <tr><td><code>~/.claude/skills/*/SKILL.md</code></td><td>Skill definitions</td></tr>
+                <tr><td><code>~/.claude/hooks/*.sh</code></td><td>Hook scripts</td></tr>
+                <tr><td><code>~/.ssh/config</code></td><td>SSH shortcuts</td></tr>
+                <tr><td><code>/Users/Shared/Domain/Context/</code></td><td>Synced knowledge base</td></tr>
+                <tr><td><code>./CLAUDE.md</code></td><td>Per-project instructions</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>How the Modern Web Works &bull; A first principles guide</p>
+        <p class="footer-meta">Built with Claude Code &bull; 2026</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/diagrams-web.js"></script>
+  <script src="js/diagrams-data.js"></script>
+  <script src="js/diagrams-devops.js"></script>
+</body>
+</html>

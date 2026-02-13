@@ -1,0 +1,419 @@
+/* ============================================
+   SECTIONS: DevOps
+   Docker, CI/CD, Deployment Flow
+   ============================================ */
+
+/* --- Section 13: Docker & Containers --- */
+
+/* VM vs Container comparison */
+.vm-vs-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.stack-diagram {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stack-diagram-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-bright);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.stack-layer {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all var(--duration) var(--ease);
+}
+.stack-layer:hover { filter: brightness(1.15); }
+
+.stack-hardware {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.stack-os {
+  background: var(--blue-dim);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  color: var(--blue);
+}
+
+.stack-hypervisor {
+  background: var(--amber-dim);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  color: var(--amber);
+}
+
+.stack-docker-engine {
+  background: var(--cyan-dim);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  color: var(--cyan);
+}
+
+.stack-guest-os {
+  background: var(--red-dim);
+  border: 1px solid rgba(248, 113, 113, 0.15);
+  color: var(--red);
+  font-size: 0.7rem;
+}
+
+.stack-apps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.stack-app {
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.stack-vm-app {
+  background: var(--purple-dim);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  color: var(--purple);
+}
+
+.stack-container-app {
+  background: var(--green-dim);
+  border: 1px solid rgba(74, 222, 128, 0.15);
+  color: var(--green);
+}
+
+/* Image Layers */
+.image-layers {
+  margin: var(--space-lg) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 500px;
+}
+
+.image-layer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  transition: all var(--duration) var(--ease);
+}
+.image-layer:hover { filter: brightness(1.1); }
+
+.image-layer-size {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  min-width: 50px;
+  text-align: right;
+}
+
+.image-layer-cmd {
+  font-family: var(--font-mono);
+  color: var(--text-bright);
+}
+
+.image-layer-base {
+  background: var(--blue-dim);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.image-layer-deps {
+  background: var(--amber-dim);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+}
+
+.image-layer-code {
+  background: var(--green-dim);
+  border: 1px solid rgba(74, 222, 128, 0.15);
+}
+
+.image-layer-config {
+  background: var(--cyan-dim);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+.image-layer-run {
+  background: var(--purple-dim);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+/* --- Section 14: CI/CD Pipelines --- */
+
+/* Pipeline Diagram */
+.pipeline-diagram {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: var(--space-lg) 0;
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 110px;
+  text-align: center;
+  transition: all var(--duration) var(--ease);
+  position: relative;
+}
+.pipeline-step:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.pipeline-step-icon {
+  font-size: 1.3rem;
+}
+
+.pipeline-step-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-bright);
+}
+
+.pipeline-step-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.pipeline-status-pass {
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+}
+
+.pipeline-status-fail {
+  background: var(--red);
+  box-shadow: 0 0 6px var(--red);
+}
+
+.pipeline-status-pending {
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+.pipeline-arrow {
+  color: var(--text-faint);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  padding: 0 var(--space-xs);
+}
+
+/* GitHub Actions YAML */
+.yaml-block {
+  margin: var(--space-lg) 0;
+}
+
+/* Failure Scenario */
+.failure-scenario {
+  margin: var(--space-lg) 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.failure-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+.failure-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.failure-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.failure-step-pass {
+  background: var(--green-dim);
+  color: var(--green);
+}
+
+.failure-step-fail {
+  background: var(--red-dim);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.failure-step-skip {
+  background: var(--bg-elevated);
+  color: var(--text-faint);
+}
+
+.failure-step-icon {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+/* --- Section 15: Git Push to Live --- */
+
+/* Deployment Flow (vertical) */
+.deploy-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.deploy-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  transition: all var(--duration) var(--ease);
+}
+.deploy-step:hover {
+  border-color: var(--border-hover);
+}
+
+.deploy-step-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.deploy-step-content {
+  flex: 1;
+}
+
+.deploy-step-content strong {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+}
+
+.deploy-step-content p {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.deploy-step-where {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--bg-surface);
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.deploy-arrow {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+/* Zero-downtime timeline */
+.zero-downtime {
+  margin: var(--space-lg) 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.timeline-bar {
+  display: flex;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  gap: 1px;
+  margin-bottom: var(--space-md);
+}
+
+.timeline-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: all var(--duration) var(--ease);
+}
+.timeline-segment:hover { filter: brightness(1.2); }
+
+.timeline-old {
+  background: var(--blue-dim);
+  color: var(--blue);
+  flex: 3;
+}
+
+.timeline-both {
+  background: var(--amber-dim);
+  color: var(--amber);
+  flex: 1;
+}
+
+.timeline-new {
+  background: var(--green-dim);
+  color: var(--green);
+  flex: 3;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+/* --- Responsive: DevOps Sections --- */
+@media (max-width: 768px) {
+  .vm-vs-container { grid-template-columns: 1fr; }
+  .pipeline-diagram { flex-direction: column; }
+  .pipeline-arrow { transform: rotate(90deg); }
+  .stack-apps-row { grid-template-columns: 1fr; }
+}
